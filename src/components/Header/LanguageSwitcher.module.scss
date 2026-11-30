@@ -1,0 +1,26 @@
+.switcher
+{
+    display: inline-flex;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    padding: 2px;
+    align-self: flex-start;
+}
+
+.option
+{
+    background: none;
+    border: 0;
+    border-radius: var(--radius-full);
+    padding: 0.2rem 0.65rem;
+    font-size: var(--font-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.active
+{
+    background: var(--color-brand-deep);
+    color: var(--color-text);
+}

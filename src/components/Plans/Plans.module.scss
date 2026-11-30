@@ -1,0 +1,63 @@
+@use '@sass/mixins' as *;
+
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-1-5);
+    padding-top: var(--spacing-sm);
+
+    @include tablet
+    {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: var(--spacing-2);
+    }
+
+    @include mobile
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+.maintenance
+{
+    @include card;
+    margin-top: var(--spacing-2);
+    padding: var(--spacing-1-5) var(--spacing-2);
+    display: flex;
+    gap: var(--spacing-1-5);
+    align-items: center;
+    background: var(--gradient-brand);
+
+    @include mobile
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--spacing-1-5);
+    }
+}
+
+.maintenanceIcon
+{
+    font-size: var(--font-3xl);
+    color: var(--color-brand-strong);
+    flex-shrink: 0;
+}
+
+.maintenanceTitle
+{
+    font-size: var(--font-xl);
+}
+
+.maintenanceText
+{
+    color: var(--color-text-muted);
+}
+
+.note
+{
+    margin-top: var(--spacing-1-5);
+    text-align: center;
+    font-size: var(--font-sm);
+    color: var(--color-text-subtle);
+}

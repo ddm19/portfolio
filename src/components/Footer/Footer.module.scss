@@ -1,0 +1,66 @@
+@use '@sass/mixins' as *;
+
+.footer
+{
+    border-top: 1px solid var(--color-border);
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-1-5);
+
+    @include mobile
+    {
+        padding-inline: var(--spacing-1);
+    }
+}
+
+.inner
+{
+    max-width: var(--container-2xl);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.brand
+{
+    font-weight: 800;
+}
+
+.accent
+{
+    color: var(--color-brand-strong);
+}
+
+.tagline
+{
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
+.links
+{
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-1);
+    font-size: var(--font-xl);
+
+    a
+    {
+        color: var(--color-text-muted);
+        transition: color 0.2s ease;
+
+        &:hover
+        {
+            color: var(--color-highlight);
+        }
+    }
+}
+
+.copy
+{
+    max-width: var(--container-2xl);
+    margin: var(--spacing-1) auto 0;
+    font-size: var(--font-xs);
+    color: var(--color-text-subtle);
+}

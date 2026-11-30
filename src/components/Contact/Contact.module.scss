@@ -1,0 +1,147 @@
+@use '@sass/mixins' as *;
+
+.layout
+{
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--spacing-2);
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    align-items: start;
+
+    @include tablet
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.direct
+{
+    @include card;
+    background: var(--gradient-brand);
+    padding: var(--spacing-2);
+    display: grid;
+    gap: var(--spacing-1);
+}
+
+.directTitle
+{
+    font-size: var(--font-xl);
+}
+
+.directText
+{
+    color: var(--color-text-muted);
+}
+
+.form,
+.sent
+{
+    @include card;
+    padding: var(--spacing-2);
+
+    @include mobile
+    {
+        padding: var(--spacing-1-5);
+    }
+}
+
+.form
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-1);
+
+    @include mobile
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.sent
+{
+    display: grid;
+    gap: var(--spacing-1);
+    justify-items: start;
+}
+
+.field
+{
+    display: grid;
+    gap: var(--spacing-xs);
+
+    label
+    {
+        font-size: var(--font-sm);
+        font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea
+    {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-border-strong);
+        background: var(--color-bg);
+        transition: border-color 0.2s ease;
+
+        &:focus
+        {
+            border-color: var(--color-highlight);
+            outline: none;
+        }
+
+        &[aria-invalid='true']
+        {
+            border-color: var(--color-error);
+        }
+    }
+
+    textarea
+    {
+        resize: vertical;
+    }
+}
+
+.full
+{
+    grid-column: 1 / -1;
+}
+
+.actions
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.submit
+{
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-full);
+    border: 0;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover
+    {
+        background: var(--color-highlight-hover);
+    }
+
+    &:disabled
+    {
+        opacity: 0.6;
+        cursor: wait;
+    }
+}
+
+.error
+{
+    color: var(--color-error);
+    font-size: var(--font-sm);
+}

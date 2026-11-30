@@ -1,57 +1,28 @@
 :root
 {
-    /* Color variables */
-    --color-white: #ffffff;
-    --color-black: #000000;
-    --color-gray-50: #f9fafb;
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-300: #d1d5db;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
-    --color-gray-700: #374151;
-    --color-gray-800: #1f2937;
-    --color-gray-900: #111827;
+    --color-bg: #141416;
+    --color-surface: #1c1b20;
+    --color-surface-raised: #24212a;
+    --color-border: rgba(166, 77, 121, 0.28);
+    --color-border-strong: rgba(166, 77, 121, 0.6);
 
-    /* Brand colors */
-    --color-primary: #1A1A1D;
-    --color-primary-hover: #3B1C32;
-    --color-primary-light: #6A1E55;
-    --color-primary-shadow: #A64D79;
+    --color-brand: #a64d79;
+    --color-brand-strong: #c2669a;
+    --color-brand-deep: #6a1e55;
+    --color-brand-darkest: #3b1c32;
 
-    /* Background colors */
-    --color-bg-dark: #1A1A1D;
-    --color-bg-card-light: #1A1A1D;
-    --color-bg-card-dark: #3B1C32;
-    --color-bg-success: #10B981;
-    --color-error-bg: #F87171;
+    --color-highlight: #ffd414;
+    --color-highlight-hover: #ffe066;
+    --color-on-highlight: #1a1a1d;
 
+    --color-text: #f3eef2;
+    --color-text-muted: #b8adb5;
+    --color-text-subtle: #8c8189;
 
-    /* Text colors */
-    --color-text-light: #A64D79;
-    --color-text-dark: #6A1E55;
-    --color-text-muted: #ffffff;
-    --color-text-highlight: #ffd414;
-    --color-text-error: #ff4d4f;
+    --color-success: #34d399;
+    --color-error: #ff6b6b;
 
-    /* Gradient colors */
-    --gradient-primary: linear-gradient(135deg, #1A1A1D 0%, #3B1C32 100%);
-
-    /* Navigation colors */
-    --color-nav-bg-light: rgba(255, 255, 255, 0.95);
-    --color-nav-bg-dark: #1A1A1D;
-
-    /* Scrollbar colors */
-    --color-scrollbar-track: #1A1A1D;
-    --color-scrollbar-thumb: var(--color-primary);
-    --color-scrollbar-thumb-hover: var(--color-primary-hover);
-
-    /* Shadow colors */
-    --shadow-light: rgba(0, 0, 0, 0.1);
-    --shadow-medium: rgba(0, 0, 0, 0.15);
-    --shadow-dark: rgba(0, 0, 0, 0.2);
-    --shadow-deep: rgba(0, 0, 0, 0.55);
-    --shadow-highlight: oklch(87.3% 0.17854 92.233 / 0.676);
-    --shadow-primary: #a64d7a82;
+    --gradient-brand: linear-gradient(135deg, #3b1c32 0%, #1c1b20 70%);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-glow: 0 0 0 1px rgba(166, 77, 121, 0.45), 0 12px 40px rgba(166, 77, 121, 0.18);
 }

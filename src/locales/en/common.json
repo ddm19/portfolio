@@ -1,384 +1,380 @@
 {
-  "hero": {
-    "highlightWords": [
-      "Advantage",
-      "Speed",
-      "Trust",
-      "Presence",
-      "Strength"
-    ],
-    "titlePrefix": "Grant your business",
-    "titleSuffix": " ",
-    "subtitle": "I design and build websites, online stores and custom tools for businesses that want to sell more and look professional online. Direct contact with me, no generic templates or middlemen.",
-    "buttonContact": "Contact Me",
-    "buttonCopy": "Copy Email",
-    "notificationEmailCopied": "Email copied to clipboard",
-    "buttonWhatsapp": "Message me on WhatsApp",
-    "buttonProjects": "See Projects"
+  "meta": {
+    "title": "TheDM | AI automation for small businesses · Websites & apps · Spain"
   },
-  "about": {
-    "sectionTitle": "About Me",
-    "description": "I am a frontend developer passionate about UX/UI design, but I am not afraid to <1>get my hands dirty</1>. In my previous companies, I was nicknamed <1>Tinkerer</1> because I find the right solution to every challenge, no matter the technology. If you need a modern solution and you don't know where to start, you're in the right place!",
-    "talkButton": "Let's Talk!",
-    "careerTitle": "Professional Journey",
-    "stats": {
-      "stat1": {
-        "title": "Coding since 2019",
-        "description": "7+ years building real web products."
+  "header": {
+    "navLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "cta": "Let's talk",
+    "nav": {
+      "demos": "Demos",
+      "plans": "Plans",
+      "web": "Websites & apps",
+      "projects": "Projects",
+      "about": "About",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "eyebrow": "AI automation for small businesses",
+    "titleStart": "I automate the tasks that eat your hours",
+    "titleHighlight": "every week.",
+    "subtitle": "I connect your website, email, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoice data moves on its own, and you only hear about what matters.",
+    "ctaPrimary": "Tell me what you keep repeating",
+    "ctaSecondary": "See the demos",
+    "trust": {
+      "price": "Fixed price before we start",
+      "delivery": "Delivered in days, not months",
+      "direct": "You work with me directly"
+    },
+    "flow": {
+      "label": "Example: a new lead is logged and answered automatically",
+      "source": "New lead · website form",
+      "message": "“Hallo! Ich interessiere mich für Ihre Dienstleistungen…”",
+      "steps": {
+        "saved": "Saved to your CRM with their details",
+        "replied": "Answered in German right away",
+        "notified": "Alert on your phone so you can call"
       },
-      "stat2": {
-        "title": "5+ live projects",
-        "description": "Marketplaces, apps, surveys and tools already running."
+      "caption": "Example based on demo 1."
+    }
+  },
+  "problems": {
+    "eyebrow": "Sound familiar?",
+    "title": "Three tasks you can stop doing by hand",
+    "subtitle": "They are among the most common in small businesses and the first ones I automate.",
+    "items": {
+      "leads": {
+        "problem": "Leads waiting hours for a reply",
+        "solution": "Every lead is logged and gets a reply in their own language as soon as they write."
       },
-      "stat3": {
-        "title": "100% direct contact",
-        "description": "No salespeople, no middlemen: you talk to me."
+      "documents": {
+        "problem": "Invoices and PDFs someone types into a spreadsheet",
+        "solution": "AI reads the document and moves supplier, date and amounts into your spreadsheet."
+      },
+      "scattered": {
+        "problem": "Information scattered across email, website and reviews",
+        "solution": "A daily summary in your inbox with what matters: new leads, reviews and pending tasks."
+      }
+    }
+  },
+  "demos": {
+    "eyebrow": "Demos",
+    "title": "How they work, step by step",
+    "subtitle": "Three typical small-business cases, built end to end with n8n and AI.",
+    "label": "Demo {{number}}",
+    "watchVideo": "Watch video (2 min)",
+    "videoSoon": "Video coming soon",
+    "template": "n8n template",
+    "items": {
+      "leads": {
+        "title": "New lead → CRM and a reply in their language",
+        "result": "No lead goes unanswered, even if they write on a Sunday or in another language.",
+        "flow": [
+          "Form or email",
+          "AI detects the language and drafts",
+          "CRM or sheet",
+          "Reply and alert"
+        ]
+      },
+      "documents": {
+        "title": "PDF invoices → data in a spreadsheet",
+        "result": "Invoices arriving by email are read automatically and their data ends up tidy in your sheet.",
+        "flow": [
+          "Email with PDF",
+          "AI extracts the data",
+          "Google Sheets or Excel",
+          "Alert if something is off"
+        ]
+      },
+      "digest": {
+        "title": "Daily summary of what matters",
+        "result": "Every morning, an email with new leads, reviews and what is still pending.",
+        "flow": [
+          "Website, CRM and reviews",
+          "AI summary",
+          "Email every morning"
+        ]
+      }
+    }
+  },
+  "pricing": {
+    "from": "from",
+    "perDay": "/ day",
+    "note": "Launch prices, VAT not included. Third-party tools (licences, server or AI) are paid separately and I list them before we start.",
+    "whatsappMessage": "Hi Dani, I'm interested in “{{plan}}”. Can we talk?"
+  },
+  "plans": {
+    "eyebrow": "Automation plans",
+    "title": "Fixed price, fast delivery",
+    "subtitle": "You know what you pay and what you get before we start. If your case doesn't fit, I'll quote it separately.",
+    "featured": "Best place to start",
+    "cta": "I want this plan",
+    "items": {
+      "express": {
+        "name": "Express automation",
+        "description": "One simple workflow between two tools.",
+        "features": [
+          "One workflow between 2 tools (e.g. website → spreadsheet)",
+          "Example: daily summary by email",
+          "Documentation and how-to video",
+          "1 week of adjustments included",
+          "Delivered in 3 business days"
+        ]
+      },
+      "leads": {
+        "name": "Automated lead capture",
+        "description": "Every lead logged and answered instantly.",
+        "features": [
+          "Website form or email → CRM or sheet",
+          "AI reply in the customer's language",
+          "Instant alert for you",
+          "Documentation and how-to video",
+          "2 weeks of adjustments included",
+          "Delivered in 5 business days"
+        ]
+      },
+      "documents": {
+        "name": "Invoices and documents",
+        "description": "Data from your PDFs and invoices, straight to your sheet.",
+        "features": [
+          "Invoices or PDFs from email or a folder",
+          "AI extracts supplier, date and amounts",
+          "Flags anything unclear for review",
+          "Documentation and how-to video",
+          "2 weeks of adjustments included",
+          "Delivered in 5 business days"
+        ]
+      },
+      "custom": {
+        "name": "Custom",
+        "description": "Several processes or integration with your own software.",
+        "features": [
+          "Free 30-minute assessment",
+          "API integrations with your software",
+          "Fixed-price proposal",
+          "Optional maintenance"
+        ]
       }
     },
-    "process": {
-      "title": "How I Work",
-      "steps": {
-        "step1": {
-          "title": "Tell me about your project",
-          "description": "Message me on WhatsApp or the form and we talk about what you need."
-        },
-        "step2": {
-          "title": "Get a clear proposal",
-          "description": "Scope, timeline and a fixed price before we start. No fine print."
-        },
-        "step3": {
-          "title": "Development with visible progress",
-          "description": "You stay in the loop, not left waiting until the very end."
-        },
-        "step4": {
-          "title": "Launch and support",
-          "description": "We publish your project and I stay available for changes and questions."
-        }
+    "maintenance": {
+      "title": "Maintenance: {{price}}/month per automation",
+      "description": "I make sure everything keeps running, fix failures and make small changes (up to 1 hour a month). No lock-in."
+    }
+  },
+  "process": {
+    "eyebrow": "How I work",
+    "title": "From the first call to delivery, no surprises",
+    "steps": {
+      "call": {
+        "title": "30-minute call",
+        "description": "You tell me which task keeps repeating and how you do it today. Free, no strings attached."
+      },
+      "proposal": {
+        "title": "Fixed proposal",
+        "description": "What the automation will do, price and deadline, in writing before we start."
+      },
+      "build": {
+        "title": "Built in your accounts",
+        "description": "I build it on your tools and show you progress. You keep control of every account."
+      },
+      "delivery": {
+        "title": "Delivery and adjustments",
+        "description": "Documentation, how-to video and adjustments included. Maintenance afterwards if you want it."
+      }
+    }
+  },
+  "web": {
+    "eyebrow": "Websites & apps",
+    "title": "I also build websites, online shops and apps",
+    "subtitle": "Custom-built and ready to plug into your automations from day one.",
+    "cta": "Ask for a quote",
+    "maintenance": "Website maintenance: {{price}}/month",
+    "items": {
+      "landing": {
+        "name": "Landing page",
+        "description": "One page to present a service and capture leads.",
+        "features": [
+          "Custom design, mobile-ready",
+          "Form connected to your email or CRM",
+          "Basic SEO and analytics",
+          "Delivered in 1 week"
+        ]
+      },
+      "corporate": {
+        "name": "Business website",
+        "description": "Your company's website, fast and easy to maintain.",
+        "features": [
+          "Up to 5 sections",
+          "In Spanish and English",
+          "Basic SEO and analytics",
+          "Form connected to your email or CRM",
+          "Delivered in 2–3 weeks"
+        ]
+      },
+      "shop": {
+        "name": "Online shop",
+        "description": "Sell online with secure payments.",
+        "features": [
+          "Catalogue, cart and Stripe payments",
+          "Dashboard to manage products and orders",
+          "Automatic order notifications",
+          "Fixed price based on your catalogue"
+        ]
+      },
+      "app": {
+        "name": "Custom app or tool",
+        "description": "To digitise an internal process in your company.",
+        "features": [
+          "Like the document manager or delivery app in my projects",
+          "Web or mobile app",
+          "Users and permissions",
+          "Fixed-price proposal"
+        ]
       }
     }
   },
   "projects": {
-    "title": "Portfolio",
-    "like": "Do you like what you see?",
-    "stack": "This is my main stack",
-    "talk": "Let's talk!",
-    "contact": "Contact me",
-    "download": "Download CV",
-    "more": "See more projects",
-    "demo": "Demo",
+    "eyebrow": "Projects",
+    "title": "Real work, in production",
+    "subtitle": "Internal tools for companies and my own products that are still running.",
+    "confidential": "Confidential (NDA)",
+    "visit": "Visit site",
     "code": "Code",
+    "more": "More projects on GitHub",
     "items": {
-      "bunkaDojo": {
-        "title": "Bunka Dojo",
-        "description": "TCG and board game marketplace.",
-        "alt": "Bunka Dojo",
-        "longDescription": "TCG and board game marketplace I co-founded and built. Includes Stripe payments, inventory and order management, an admin panel for the catalog, and a Supabase backend."
-      },
-      "purpleShift": {
-        "title": "Purple Shift Polls",
-        "description": "Real-time survey and voting system with an admin panel, used for the playtest of my game Purple Shift.",
-        "alt": "Purple Shift Polls",
-        "longDescription": "Real-time survey and voting system with an admin panel, built with React and Supabase. I use it for the playtest of my game Purple Shift."
-      },
-      "foodContest": {
-        "title": "Food Contest",
-        "description": "Food contest website.",
-        "alt": "Food Contest",
-        "longDescription": "Web platform to organize and manage food contests, with a Supabase backend deployed on Vercel."
-      },
-      "aqivap": {
-        "title": "Aqivap",
-        "description": "Mockup of a vape online store.",
-        "alt": "Aqivap",
-        "longDescription": "Mockup of a vape online store built as a UI/UX and checkout-flow design exercise. Not a real store in production."
-      },
-      "hispania": {
-        "title": "Hispania",
-        "description": "Website / blog about role-playing games and D&D.",
-        "alt": "Hispania",
-        "longDescription": "Role-playing and D&D blog with user management, an order system for the store, interactive map management and character sheets. Stripe payments and a Node.js backend."
-      },
-      "gamedev": {
-        "title": "Portfolio Game Designer",
-        "description": "Portfolio for Game Designer with modern and animated style.",
-        "alt": "Portfolio Game Designer",
-        "longDescription": "Interactive portfolio with smooth animations (Framer Motion), designed to showcase game design work in a modern, visual way."
-      },
-      "ndaLogistics": {
-        "title": "Delivery Management",
-        "description": "Internal delivery-management app for a transport company (confidential project, under NDA).",
-        "longDescription": "Internal app for a transport company: the company assigns packages for delivery, drivers see their list of pending deliveries, sign the delivery note digitally on handoff, and everything is kept with a delivery history.",
-        "alt": "Delivery Management (confidential project)",
-        "confidentialNote": "Real project under NDA. I can't share screenshots or the client's name.",
-        "features": [
-          "Package assignment",
-          "Pending deliveries list",
-          "Digital delivery-note signature",
-          "Delivery history"
-        ]
-      },
       "ndaDocuments": {
-        "title": "Document Manager",
-        "description": "Internal document manager for a company, with chat and user management (confidential project, under NDA).",
-        "longDescription": "Internal document manager for a company: folder and document organization, internal chat between users, and user and permission management.",
-        "alt": "Document Manager (confidential project)",
-        "confidentialNote": "Real project under NDA. I can't share screenshots or the client's name.",
+        "title": "Document management system",
+        "description": "Internal tool to organise documents in folders, with chat between users and permission control.",
+        "alt": "Document manager (confidential project)",
         "features": [
           "Folders and documents",
           "Internal chat",
-          "User management",
-          "Permission control"
+          "Users and permissions"
         ]
-      }
-    },
-    "learnMore": "Learn more",
-    "confidentialBadge": "Confidential Project",
-    "wantSimilar": "I want a project like this"
-  },
-  "services": {
-    "title": "Services",
-    "subtitle": "Tailored digital solutions to boost your project.",
-    "web": {
-      "title": "Web Development",
-      "description": "Fast, accessible, SEO-optimized sites built with a modern stack.",
-      "budget": "Request a quote",
-      "projects": "See projects"
-    },
-    "mobile": {
-      "title": "Mobile Apps",
-      "description": "Native and hybrid apps to digitize your business processes, including document-management apps for companies in Valencia and Alicante (NDA projects).",
-      "cta": "Tell Me About Your Project"
-    },
-    "ecommerce": {
-      "title": "E-commerce",
-      "description": "Secure and scalable online stores with integrated payment gateways.",
-      "start": "Start selling",
-      "cases": "Use cases"
-    },
-    "uiux": {
-      "title": "UI / UX",
-      "description": "User-centered design: clear flows, responsive web apps and PWAs for an exceptional experience.",
-      "start": "Start your App",
-      "audit": "Request an Audit"
-    },
-    "seo": {
-      "title": "SEO & Analytics",
-      "description": "Improve positioning and track KPIs to make informed decisions.",
-      "improve": "Improve my SEO"
-    },
-    "integrations": {
-      "title": "Integrations & Automations",
-      "description": "APIs, third-party connectors and intelligent automations that streamline processes and cut costs.",
-      "integrate": "Integrate Now",
-      "optimize": "Optimize my Processes"
-    },
-    "closing": {
-      "title": "Not sure your project fits any of these?",
-      "description": "Tell me about it and we'll figure out the right solution together.",
-      "cta": "Let's talk"
-    }
-  },
-  "special": {
-    "title": "Why Work With Me?",
-    "items": {
-      "specialized": {
-        "title": "Direct Contact, No Middlemen",
-        "description": "You talk to me from the first message to delivery. No salespeople, no lost email chains."
       },
-      "innovation": {
-        "title": "Clear Pricing Before We Start",
-        "description": "You know what you'll pay before a single line of code is written. No surprises halfway through."
+      "ndaLogistics": {
+        "title": "Delivery management app",
+        "description": "The company assigns parcels, each driver sees their deliveries and signs the delivery note on their phone. Everything is kept in a history.",
+        "alt": "Delivery app (confidential project)",
+        "features": [
+          "Parcel assignment",
+          "Digital delivery note signature",
+          "Delivery history"
+        ]
       },
-      "collaboration": {
-        "title": "Custom-Built, Not a Template",
-        "description": "Every site is built from scratch for your business, not on a generic template already used by ten other businesses nearby."
-      },
-      "results": {
-        "title": "Support After Launch",
-        "description": "The project doesn't end on launch day. I stay available for changes, questions and maintenance."
-      }
-    }
-  },
-  "experience": {
-    "current": "Present",
-    "start": "2019",
-    "items": {
       "bunkaDojo": {
-        "title": "Co-Founder / Developer",
-        "date": "2025 → Present",
-        "description": [
-          "Development of a marketplace for TCG card sales.",
-          "Implementation of an inventory and order management system.",
-          "Design and development of an administration panel for content management.",
-          "Integration of payment gateways and security systems.",
-          "Optimization and SEO positioning of the website."
-        ]
+        "title": "Bunka Dojo",
+        "description": "Marketplace for TCG cards and board games that I co-founded and built: Stripe payments, inventory, orders and admin dashboard.",
+        "alt": "Screenshot of the Bunka Dojo website"
       },
-      "mermeladaJam": {
-        "title": "Game Designer / Developer",
-        "date": "2025",
-        "description": [
-          "Design and development of a generative game",
-          "Balancing and implementation of animations and special effects",
-          "Creation of scalable and reusable systems"
-        ]
+      "hispania": {
+        "title": "Hispania",
+        "description": "Role-playing and D&D site with user accounts, a shop with payments, interactive maps and character sheets.",
+        "alt": "Screenshot of the Hispania website"
       },
-      "inired": {
-        "title": "Team Lead / Frontend",
-        "date": "2023 → Present",
-        "description": [
-          "Coordination of up to 7 people using Scrum; liaison with QA, design and client.",
-          "Requirements gathering, UX/UI design and development of generic components (SOLID, clean code).",
-          "Development from prototypes to final implementation of web and mobile applications.",
-          "Reduction of CSS bloat and resolution of critical bugs in record time.",
-          "Creation of a translation migration tool, improving development time from months to weeks."
-        ]
-      },
-      "gamejam": {
-        "title": "Game Developer (Jam)",
-        "date": "2023",
-        "description": [
-          "Implementation of the core game logic and management of the technical backlog.",
-          "Bug fixing under pressure and mentoring juniors in Git and workflow."
-        ]
-      },
-      "altia": {
-        "title": "Backend Developer",
-        "date": "2022 → 2023",
-        "description": [
-          "Management of a small team on an internal project",
-          "Design and extraction of requirements and task distribution.",
-          "Development and optimization of backend components; creation of new reusable modules.",
-          "Resolution of complex bugs and improvement of code quality.",
-          "Support in deployments with Jenkins."
-        ]
-      },
-      "olimpiadas": {
-        "title": "Informatics Olympiad",
-        "date": "2019",
-        "description": [
-          "3rd place at the provincial level; focus on algorithms and problem solving."
-        ]
-      },
-      "amir": {
-        "title": "IT Technician",
-        "date": "2020 → 2023",
-        "description": [
-          "Technical support setting up virtual classes",
-          "Installation of computer equipment",
-          "Real-time incident resolution",
-          "Implementation of technological solutions"
-        ]
-      },
-      "freelance": {
-        "title": "IT Technician",
-        "date": "2016 → Present",
-        "description": [
-          "Installation of computer equipment",
-          "Maintenance of computer equipment",
-          "Technical consulting for clients"
-        ]
+      "purpleShift": {
+        "title": "Purple Shift Polls",
+        "description": "Real-time polls and voting with an admin dashboard, used for my video game's playtests.",
+        "alt": "Screenshot of Purple Shift Polls"
       }
     }
   },
-  "navbar": {
-    "labels": {
-      "linkedin": "LinkedIn",
-      "email": "Email",
-      "whatsapp": "WhatsApp",
-      "github": "GitHub",
-      "projects": "Portfolio",
-      "services": "Services",
-      "about": "About Me",
-      "contact": "Contact"
-    },
-    "titles": {
-      "projects": "Projects",
-      "services": "Services",
-      "about": "About Me",
-      "contact": "Contact"
-    }
-  },
-  "contact": {
-    "title": "Contact",
-    "subtitle": "Tell me about your project and how I can help you.",
-    "sent": {
-      "title": "Message sent!",
-      "message": "Thank you for your message. I will get back to you soon.",
-      "button": "Send another message"
-    },
-    "form": {
-      "name": {
-        "label": "Name",
-        "placeholder": "Your name",
-        "error": "Name is required."
+  "about": {
+    "eyebrow": "About",
+    "title": "Hi, I'm Dani",
+    "imageAlt": "TheDM illustration: a dragon coding on a laptop",
+    "paragraphs": [
+      "I'm a full-stack developer based in Alicante, Spain, and I've been coding since 2019. I've built internal tools for companies, such as a document management system and a delivery app, plus my own products that are still in production.",
+      "The teams I've worked with called me “the Tinkerer”: if two programs don't talk to each other, I find a way to connect them. That's what I now do for small businesses, with n8n, APIs and AI.",
+      "I work remotely, in Spanish or English, and you always talk to me directly: no salespeople, no middlemen."
+    ],
+    "stats": {
+      "since": {
+        "value": "Since 2019",
+        "label": "building real products"
       },
-      "company": {
-        "label": "Company (optional)",
-        "placeholder": "Company name",
-        "error": "Company name is required."
+      "projects": {
+        "value": "5+",
+        "label": "own projects in production"
       },
-      "email": {
-        "label": "Email",
-        "placeholder": "your@email.com",
-        "error": "Invalid email."
-      },
-      "services": {
-        "label": "Services and solutions",
-        "error": "Select at least one service."
-      },
-      "message": {
-        "label": "Tell me about your project",
-        "placeholder": "Objectives, deadlines, references...",
-        "error": "Write at least 10 characters."
-      },
-      "submit": {
-        "send": "Send",
-        "sending": "Sending..."
-      },
-      "options": {
-        "web": "Web Development",
-        "mobile": "Mobile App",
-        "ecommerce": "E-commerce",
-        "custom": "Custom Solutions",
-        "seo": "SEO | Web Positioning",
-        "integrations": "Integrations",
-        "consulting": "Consulting",
-        "other": "Others"
+      "direct": {
+        "value": "100%",
+        "label": "direct contact with me"
       }
-    },
-    "whatsapp": {
-      "cta": "Message me on WhatsApp",
-      "note": "Faster reply than the form below."
     }
   },
   "faq": {
-    "title": "Frequently Asked Questions",
+    "eyebrow": "FAQ",
+    "title": "What people usually ask",
     "items": {
-      "q1": {
-        "question": "How much does a website cost?",
-        "answer": "Every project is different. Before we start you get a fixed quote with no surprises, tailored to what your business needs."
+      "tech": {
+        "question": "Do I need to be technical?",
+        "answer": "No. You tell me how you work today and I suggest what to automate. I hand it over working, with a video that explains how to use it."
       },
-      "q2": {
-        "question": "How long does a project take?",
-        "answer": "It depends on the scope. I confirm the timeline in the initial proposal, together with the price, before we begin."
+      "tools": {
+        "question": "Which tools do you use?",
+        "answer": "n8n and Make for the automations, connected to what you already use: Gmail or Outlook, Google Sheets or Excel, CRMs like HubSpot or Pipedrive, website forms and more. AI takes care of reading documents and drafting replies."
       },
-      "q3": {
-        "question": "Do you work with businesses outside Alicante?",
-        "answer": "Yes, I work remotely with businesses across Spain. I currently have projects with companies in Alicante and Valencia."
+      "costs": {
+        "question": "Are there extra monthly costs?",
+        "answer": "It depends on the tools. Many automations fit in free plans; if a server, a licence or a paid AI model is needed, I give you the exact cost in the proposal, before we start."
       },
-      "q4": {
-        "question": "What kind of projects do you build?",
-        "answer": "Websites, online stores, mobile apps and custom tools, such as document-management systems for companies."
+      "data": {
+        "question": "What happens to my data?",
+        "answer": "I build the automations in your own accounts: the data and access are yours, and you can revoke my access whenever you want."
       },
-      "q5": {
-        "question": "What happens after the site goes live?",
-        "answer": "I stay available for changes, questions and maintenance. The project doesn't end on launch day."
+      "support": {
+        "question": "What if something stops working?",
+        "answer": "Every plan includes an adjustment period. After that you can take the monthly maintenance or ask me for one-off fixes."
       },
-      "q6": {
-        "question": "How do I contact you?",
-        "answer": "On WhatsApp for a faster reply, or by filling out the contact form on this page."
+      "remote": {
+        "question": "Do you work with clients outside Spain?",
+        "answer": "Yes. I work remotely with businesses across Spain and, in English, with clients abroad."
       }
     }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Tell me which task you want off your plate",
+    "subtitle": "I'll reply within one business day with a first idea and, if it fits, a fixed price.",
+    "direct": {
+      "title": "Prefer to talk?",
+      "description": "WhatsApp is the fastest way. You can also email me.",
+      "whatsapp": "Message me on WhatsApp"
+    },
+    "form": {
+      "name": "Name",
+      "company": "Company (optional)",
+      "email": "Email",
+      "interest": "What are you interested in?",
+      "interests": {
+        "automation": "Automation",
+        "web": "Website or landing page",
+        "shop": "Online shop",
+        "app": "Custom app or tool",
+        "other": "Something else"
+      },
+      "message": "Which task would you like to stop doing by hand?",
+      "messagePlaceholder": "For example: we copy every invoice that arrives by email into Excel by hand…",
+      "send": "Send",
+      "sending": "Sending…",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please check your email.",
+        "message": "Tell me a bit more (at least 10 characters).",
+        "send": "It couldn't be sent. Message me on WhatsApp or by email and we'll sort it out."
+      }
+    },
+    "sent": {
+      "title": "Message sent!",
+      "message": "Thanks. I'll reply within one business day.",
+      "again": "Send another message"
+    }
+  },
+  "footer": {
+    "tagline": "AI automation, websites and apps for small businesses · Alicante, Spain"
   }
 }

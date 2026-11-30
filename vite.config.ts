@@ -13,11 +13,7 @@ export default defineConfig({
     alias: {
       "~": resolve(__dirname, "src"),
       "@sass": resolve(__dirname, "src/styles"),
-      devextreme: resolve(__dirname, "node_modules/devextreme"),
     },
-  },
-  server: {
-    allowedHosts: ["all","6ee2c6f02878.ngrok-free.app",],
   },
 
 });

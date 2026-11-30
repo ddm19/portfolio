@@ -1,0 +1,95 @@
+@use '@sass/mixins' as *;
+
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-1-5);
+
+    @include tablet
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card
+{
+    @include card;
+    background: var(--color-bg);
+    padding: var(--spacing-2);
+    display: flex;
+    flex-direction: column;
+}
+
+.number
+{
+    color: var(--color-brand-strong);
+    font-size: var(--font-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.title
+{
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-2xl);
+    line-height: 1.25;
+}
+
+.result
+{
+    margin-top: var(--spacing-sm);
+    color: var(--color-text-muted);
+}
+
+.flow
+{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-1-5) 0;
+}
+
+.flowStep
+{
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-sm);
+    font-weight: 600;
+
+    span
+    {
+        padding: 0.3rem 0.7rem;
+        border-radius: var(--radius-full);
+        background: var(--color-surface-raised);
+        border: 1px solid var(--color-border);
+    }
+}
+
+.flowArrow
+{
+    color: var(--color-highlight);
+    font-size: var(--font-xs);
+}
+
+.actions
+{
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.pending
+{
+    font-size: var(--font-sm);
+    color: var(--color-text-subtle);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-full);
+    padding: 0.5rem 1rem;
+}

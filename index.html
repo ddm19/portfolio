@@ -2,162 +2,132 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-  <link rel="icon" href="/favicon.ico" />
-    <!-- Preconnect and preload for Animate.css to eliminate render-blocking -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" as="style" onload="this.rel='stylesheet'" />
-    <noscript>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    </noscript>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1A1A1D" />
-  <title>TheDM | Desarrollo Web y Apps a Medida - Alicante y Valencia</title>
-  <meta name="description" content="Desarrollo de webs, tiendas online y aplicaciones móviles a medida desde Alicante, con proyectos para empresas de Alicante y Valencia. Software fiable, trato directo y sin intermediarios." />
-        <meta name="robots" content="index, follow" />
-        <meta name="keywords" content="desarrollo web Alicante, desarrollo de aplicaciones móviles, desarrollo apps Valencia, gestión documental, tiendas online, automatizaciones, desarrollo de software a medida, soluciones digitales Alicante Valencia" />
+    <meta name="theme-color" content="#141416" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>TheDM | Automatizaciones con IA para pymes · Webs y apps · Alicante</title>
+    <meta name="description" content="Automatizo las tareas repetitivas de tu negocio con n8n e IA: contactos respondidos al momento, facturas pasadas a tu hoja y resúmenes diarios. Precio cerrado. También webs, tiendas y apps a medida desde Alicante." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Dani Domenech" />
     <meta name="geo.region" content="ES-A" />
     <meta name="geo.placename" content="Alicante" />
-    <meta name="geo.position" content="38.3452;-0.4815" />
-    <meta name="ICBM" content="38.3452, -0.4815" />
-    <meta name="author" content="Dani Domenech" />
-  <link rel="canonical" href="https://www.thedm.es/" />
-  <link rel="alternate" hreflang="es" href="https://www.thedm.es/" />
-  <link rel="alternate" hreflang="en" href="https://www.thedm.es/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://www.thedm.es/" />
-  <!-- Sitemap for search engines -->
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-        <meta property="og:title" content="TheDM | Desarrollo Web y Apps a Medida - Alicante y Valencia" />
-      <meta property="og:description" content="Webs, tiendas online y aplicaciones móviles a medida para empresas de Alicante y Valencia. Trato directo, sin intermediarios." />
+
+    <link rel="canonical" href="https://www.thedm.es/" />
+    <link rel="alternate" hreflang="es" href="https://www.thedm.es/" />
+    <link rel="alternate" hreflang="en" href="https://www.thedm.es/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://www.thedm.es/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <meta property="og:title" content="TheDM | Automatizaciones con IA para pymes" />
+    <meta property="og:description" content="Contactos respondidos al momento, facturas pasadas solas a tu hoja y resúmenes diarios. Precio cerrado y trato directo." />
     <meta property="og:url" content="https://www.thedm.es/" />
     <meta property="og:type" content="website" />
-        <meta property="og:locale" content="es_ES" />
-  <meta property="og:image" content="https://www.thedm.es/og-image.png" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="https://www.thedm.es/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TheDM | Desarrollo Web y Apps a Medida - Alicante y Valencia" />
-  <meta name="twitter:description" content="Webs, tiendas online y aplicaciones móviles a medida para empresas de Alicante y Valencia. Trato directo, sin intermediarios." />
-  <meta name="twitter:image" content="https://www.thedm.es/og-image.png" />
-      <script type="application/ld+json">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TheDM | Automatizaciones con IA para pymes" />
+    <meta name="twitter:description" content="Contactos respondidos al momento, facturas pasadas solas a tu hoja y resúmenes diarios. Precio cerrado y trato directo." />
+    <meta name="twitter:image" content="https://www.thedm.es/og-image.png" />
+
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": "ProfessionalService",
         "name": "TheDM",
         "url": "https://www.thedm.es",
+        "image": "https://www.thedm.es/og-image.png",
+        "description": "Automatizaciones con IA para pymes (n8n, Make, CRM, email y documentos), webs, tiendas online y apps a medida.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Alicante",
           "addressRegion": "Alicante",
           "addressCountry": "ES"
         },
-        "description": "Desarrollo web, e-commerce y aplicaciones móviles a medida desde Alicante, con proyectos para empresas de Alicante y Valencia.",
-        "areaServed": ["Alicante", "Valencia", "Comunidad Valenciana", "España"],
+        "areaServed": ["Alicante", "Comunidad Valenciana", "España"],
+        "founder": { "@type": "Person", "name": "Dani Domenech" },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Servicios",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo Web" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicaciones Móviles" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO y Analítica" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integraciones y Automatizaciones" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatización exprés" }, "price": "190", "priceCurrency": "EUR" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Captación automática de contactos" }, "price": "390", "priceCurrency": "EUR" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Extracción de datos de facturas y documentos" }, "price": "390", "priceCurrency": "EUR" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing page" }, "price": "490", "priceCurrency": "EUR" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web corporativa" }, "price": "990", "priceCurrency": "EUR" },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tienda online" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "App o herramienta a medida" } }
           ]
         }
       }
-      </script>
-      <script type="application/ld+json">
+    </script>
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "url": "https://www.thedm.es/",
-        "name": "TheDM | Soluciones Digitales - Desarrollo Web en Alicante",
-        "inLanguage": "es"
+        "@type": "Person",
+        "name": "Dani Domenech",
+        "url": "https://www.thedm.es",
+        "jobTitle": "Desarrollador full-stack y especialista en automatizaciones",
+        "worksFor": { "@type": "Organization", "name": "TheDM" },
+        "sameAs": [
+          "https://www.linkedin.com/in/dani-domenech-moreno-05aa011a8",
+          "https://github.com/ddm19"
+        ],
+        "knowsAbout": ["n8n", "Make", "Automatización de procesos", "Inteligencia artificial", "React", "TypeScript", "Supabase"]
       }
-      </script>
-      <!-- Google Tag Manager -->
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Necesito saber de tecnología?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Me cuentas cómo trabajáis hoy y te propongo qué automatizar. Te lo entrego funcionando, con un vídeo que explica cómo usarlo." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué herramientas usas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "n8n y Make para las automatizaciones, conectados con lo que ya usas: Gmail u Outlook, Google Sheets o Excel, CRMs como HubSpot o Pipedrive, formularios web y más. La IA se encarga de leer documentos y redactar respuestas." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay costes mensuales aparte?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Depende de las herramientas. Muchas automatizaciones caben en planes gratuitos; si hace falta un servidor, una licencia o un modelo de IA de pago, te digo el coste exacto en la propuesta, antes de empezar." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué pasa con mis datos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Monto las automatizaciones en tus propias cuentas: los datos y los accesos son tuyos y puedes retirarme el acceso cuando quieras." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Y si algo deja de funcionar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Los planes incluyen un periodo de ajustes. Después puedes contratar el mantenimiento mensual o pedirme arreglos puntuales." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Trabajas fuera de Alicante?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Trabajo en remoto con negocios de toda España y, en inglés, con clientes de fuera." }
+          }
+        ]
+      }
+    </script>
+
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-NPFCKMBS');</script>
-    <!-- End Google Tag Manager -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Dani Domenech",
-      "url": "https://www.thedm.es",
-      "jobTitle": "Desarrollador Web Freelance",
-      "worksFor": { "@type": "Organization", "name": "TheDM" },
-      "sameAs": [
-        "https://www.linkedin.com/in/dani-domenech-moreno-05aa011a8",
-        "https://github.com/ddm19"
-      ],
-      "knowsAbout": ["React", "TypeScript", "Desarrollo Web", "E-commerce", "SEO"]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuánto cuesta una página web?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Cada proyecto es distinto. Antes de empezar recibes un presupuesto cerrado y sin sorpresas, ajustado a lo que necesita tu negocio." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto tarda un proyecto?",
-          "acceptedAnswer": { "@type": "Answer", "text": "El plazo depende del alcance. Te lo confirmo en la propuesta inicial, junto con el precio, antes de que empecemos." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Trabajas con negocios fuera de Alicante?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sí, trabajo en remoto con negocios de toda España. Actualmente tengo proyectos con empresas de Alicante y Valencia." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué tipo de proyectos haces?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Webs, tiendas online, aplicaciones móviles y herramientas a medida, como sistemas de gestión documental para empresas." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué pasa después de publicar la web?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sigo disponible para cambios, dudas y mantenimiento. El proyecto no termina el día del lanzamiento." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo te contacto?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Por WhatsApp para una respuesta más rápida, o rellenando el formulario de contacto de esta misma página." }
-        }
-      ]
-    }
-    </script>
-    <!-- Breadcrumb structured data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://www.thedm.es/"
-        }
-      ]
-    }
-    </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPFCKMBS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

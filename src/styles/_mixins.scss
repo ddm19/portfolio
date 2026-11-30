@@ -1,0 +1,26 @@
+$breakpoint-mobile: 720px;
+$breakpoint-tablet: 1024px;
+
+@mixin mobile
+{
+    @media (max-width: $breakpoint-mobile)
+    {
+        @content;
+    }
+}
+
+@mixin tablet
+{
+    @media (max-width: $breakpoint-tablet)
+    {
+        @content;
+    }
+}
+
+@mixin card
+{
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+}

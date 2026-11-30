@@ -1,0 +1,26 @@
+@use '@sass/mixins' as *;
+
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-1-5);
+
+    @include tablet
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mobile
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+.note
+{
+    margin-top: var(--spacing-1-5);
+    text-align: center;
+    font-size: var(--font-sm);
+    color: var(--color-text-subtle);
+}

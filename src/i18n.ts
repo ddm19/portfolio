@@ -13,6 +13,8 @@ i18n
       es: { common: commonES }
     },
     fallbackLng: 'es',
+    supportedLngs: ['es', 'en'],
+    load: 'languageOnly',
     ns: ['common'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
@@ -23,11 +25,12 @@ i18n
     }
   });
 
-const syncHtmlLang = (lng: string) => {
-  document.documentElement.lang = lng === 'en' ? 'en' : 'es';
+const syncDocument = (lng: string) => {
+  document.documentElement.lang = lng.startsWith('en') ? 'en' : 'es';
+  document.title = i18n.t('meta.title');
 };
 
-syncHtmlLang(i18n.language);
-i18n.on('languageChanged', syncHtmlLang);
+syncDocument(i18n.language);
+i18n.on('languageChanged', syncDocument);
 
 export default i18n;
