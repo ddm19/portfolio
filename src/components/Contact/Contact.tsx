@@ -15,7 +15,7 @@ import { Reveal } from 'components/ui/Reveal';
 import styles from './Contact.module.scss';
 
 const INTERESTS = ['automation', 'web', 'shop', 'app', 'other'] as const;
-const EMPTY_FORM: ContactForm = { name: '', company: '', email: '', interest: 'automation', message: '' };
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -23,9 +23,14 @@ type Errors = Partial<Record<keyof ContactForm, string>>;
 
 const FIELD_ORDER: (keyof ContactForm)[] = ['name', 'email', 'message'];
 
-export default function Contact() {
+interface ContactProps {
+  defaultInterest?: (typeof INTERESTS)[number];
+}
+
+export default function Contact({ defaultInterest = 'automation' }: ContactProps) {
   const { t } = useTranslation();
-  const [form, setForm] = useState<ContactForm>(EMPTY_FORM);
+  const emptyForm: ContactForm = { name: '', company: '', email: '', interest: defaultInterest, message: '' };
+  const [form, setForm] = useState<ContactForm>(emptyForm);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
   const formRef = useRef<HTMLFormElement>(null);
@@ -52,7 +57,7 @@ export default function Contact() {
     setStatus('sending');
     try {
       await sendContact({ ...form, interest: t(`contact.form.interests.${form.interest}`) });
-      setForm(EMPTY_FORM);
+      setForm(emptyForm);
       setStatus('sent');
     } catch {
       setStatus('error');

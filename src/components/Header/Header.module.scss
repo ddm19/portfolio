@@ -163,6 +163,16 @@
     }
 }
 
+.navActive
+{
+    color: var(--color-text);
+
+    &::after
+    {
+        transform: scaleX(1);
+    }
+}
+
 .actions
 {
     display: flex;

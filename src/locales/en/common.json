@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "title": "TheDM | AI automation for small businesses · Websites & apps · Spain",
-    "description": "AI automation and custom web development for small businesses: leads answered instantly, invoices moved into your spreadsheet, websites, online shops and apps. From €190, with a fixed quote before we start. Based in Alicante, Spain."
-  },
   "header": {
     "navLabel": "Main navigation",
     "openMenu": "Open menu",
@@ -10,23 +6,21 @@
     "language": "Language",
     "cta": "Let's talk",
     "nav": {
-      "demos": "Demos",
-      "plans": "Automation",
+      "home": "Home",
+      "automation": "Automation",
       "web": "Web development",
       "projects": "Projects",
       "about": "About",
-      "contact": "Contact",
-      "services": "Services",
-      "process": "How I work",
-      "faq": "FAQ"
+      "contact": "Contact"
     },
-    "ctaLabel": "Let's talk on WhatsApp"
+    "ctaLabel": "Let's talk on WhatsApp",
+    "home": "TheDM · Dani Domenech, go to home page"
   },
   "hero": {
-    "eyebrow": "AI automation & web development · Alicante, Spain",
-    "titleStart": "I automate the tasks that eat your hours",
+    "eyebrow": "AI automation for small businesses · Alicante, Spain",
+    "titleStart": "Automate processes with AI and win back hours",
     "titleHighlight": "every week.",
-    "subtitle": "I connect your website, email, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoice data moves on its own, and you only hear about what matters. I also build custom websites, online shops and apps, ready to plug into all of this.",
+    "subtitle": "I connect your website, email, WhatsApp, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoices land in your spreadsheet and you only hear about what matters.",
     "ctaPrimary": "Tell me what you keep repeating",
     "ctaSecondary": "See pricing",
     "trust": {
@@ -48,7 +42,9 @@
         "replied": "Reply in German",
         "notified": "WhatsApp alert for you"
       }
-    }
+    },
+    "whatsappMessage": "Hi Dani, I found you through your website. I'd like to automate this task: ",
+    "visualLabel": "Example: a new lead is logged and answered automatically"
   },
   "problems": {
     "eyebrow": "Sound familiar?",
@@ -202,6 +198,28 @@
         "description": "Documentation, how-to video and adjustments included. Maintenance afterwards if you want it.",
         "when": "Adjustments included"
       }
+    },
+    "webSteps": {
+      "call": {
+        "when": "Free",
+        "title": "30-minute call",
+        "description": "You tell me what you need: win customers, sell online or digitise a process. Free, no strings attached."
+      },
+      "proposal": {
+        "when": "In writing",
+        "title": "Fixed-price proposal",
+        "description": "What the website or app will include, the quote and the deadline, in writing before we start."
+      },
+      "build": {
+        "when": "With updates",
+        "title": "Design and development",
+        "description": "I show you progress and we adjust along the way."
+      },
+      "delivery": {
+        "when": "Ready to use",
+        "title": "Delivery and launch",
+        "description": "Your website or app, live and ready to use. Maintenance afterwards if you want it."
+      }
     }
   },
   "web": {
@@ -317,8 +335,17 @@
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "What people usually ask",
-    "items": {
+    "cta": {
+      "title": "Another question?",
+      "text": "Ask me directly: I'll reply within one business day.",
+      "button": "Ask me on WhatsApp",
+      "message": "Hi Dani, I have a question about your services: "
+    },
+    "titles": {
+      "automation": "Questions about automation",
+      "web": "Questions about web development"
+    },
+    "automation": {
       "tech": {
         "question": "Do I need to be technical?",
         "answer": "No. You tell me how you work today and I suggest what to automate. I hand it over working, with a video that explains how to use it."
@@ -344,11 +371,31 @@
         "answer": "Yes. I work remotely with businesses across Spain and with international clients in Europe and Latin America, in Spanish or English."
       }
     },
-    "cta": {
-      "title": "Another question?",
-      "text": "Ask me directly: I'll reply within one business day.",
-      "button": "Ask me on WhatsApp",
-      "message": "Hi Dani, I have a question about your services: "
+    "web": {
+      "price": {
+        "question": "How much does a website cost?",
+        "answer": "It depends on what you need: a landing page starts at {{prices.landing}}, a business website at {{prices.corporate}} and an online shop at {{prices.shop}}. Custom apps are quoted after a free call. Always with a fixed quote before we start."
+      },
+      "time": {
+        "question": "How long does it take?",
+        "answer": "A landing page takes about 1 week and a business website 2–3 weeks. Online shops and apps depend on the scope: I give you the deadline in writing in the proposal."
+      },
+      "automations": {
+        "question": "Can I connect the website to my automations?",
+        "answer": "Yes. Forms connect to your email or CRM, and the website is ready to add automations whenever you need them."
+      },
+      "costs": {
+        "question": "Are there extra monthly costs?",
+        "answer": "The domain, hosting and services such as the payment gateway are paid separately; I give you the cost before we start. Monthly maintenance is optional."
+      },
+      "languages": {
+        "question": "Can the website be in several languages?",
+        "answer": "Yes. The business website includes Spanish and English; if you need more languages, I include them in the quote."
+      },
+      "remote": {
+        "question": "Do you work with clients outside Spain?",
+        "answer": "Yes. I work remotely with businesses across Spain and with international clients in Europe and Latin America, in Spanish or English."
+      }
     }
   },
   "contact": {
@@ -415,7 +462,7 @@
           "Invoices and PDFs moved into your spreadsheet automatically",
           "A daily summary of leads, reviews and pending tasks"
         ],
-        "cta": "See automation plans"
+        "cta": "See automation and pricing"
       },
       "web": {
         "title": "Custom web and app development",
@@ -425,18 +472,125 @@
           "Online shops with secure payments and order management",
           "Internal apps and tools with users and permissions"
         ],
-        "cta": "See web development pricing"
+        "cta": "See web development and pricing"
       }
     }
   },
   "conditions": {
     "link": "Terms",
     "title": "Pricing terms",
-    "close": "Close",
     "items": [
       "Prices shown are starting prices (“from”). The final quote is agreed in writing after a call, before we start.",
       "Prices exclude VAT.",
       "Third-party tools (licences, server or AI) are paid separately and I list them before we start."
-    ]
+    ],
+    "back": "Back to home"
+  },
+  "webHero": {
+    "eyebrow": "Custom web development · Alicante, Spain",
+    "titleStart": "Web development in Alicante:",
+    "titleHighlight": "custom websites, online shops and apps.",
+    "subtitle": "Tailor-made design and development to win customers, sell online or digitise your internal processes. Fast, mobile-ready and ready to plug into your automations.",
+    "ctaPrimary": "Tell me what you need",
+    "ctaSecondary": "See pricing",
+    "whatsappMessage": "Hi Dani, I found you through your website. I need a website, shop or app: ",
+    "trust": {
+      "price": "From {{price}}, fixed quote",
+      "call": "Free 30-minute first call",
+      "delivery": "Landing page in 1 week"
+    },
+    "visualLabel": "Example: an online shop receives an order and it shows up in your dashboard",
+    "visual": {
+      "live": "Live",
+      "add": "Add",
+      "order": "New order received",
+      "orders": "Orders",
+      "new": "New"
+    }
+  },
+  "homeHero": {
+    "eyebrow": "TheDM · Dani Domenech",
+    "titleStart": "AI automation and web development",
+    "titleHighlight": "for small businesses in Alicante.",
+    "subtitle": "I automate your business's repetitive tasks with n8n and AI and build custom websites, online shops and apps. Based in San Vicente del Raspeig (Alicante, Spain), working remotely across Spain and abroad.",
+    "ctaPrimary": "Tell me what you need",
+    "ctaSecondary": "See services",
+    "trust": {
+      "quote": "Fixed quote before we start",
+      "call": "Free 30-minute first call",
+      "direct": "Direct contact, no middlemen"
+    }
+  },
+  "includes": {
+    "eyebrow": "What's included",
+    "title": "Everything your website needs to work from day one",
+    "subtitle": "What each project includes depending on the plan, from a landing page to a custom app.",
+    "items": {
+      "design": {
+        "title": "Custom, mobile-ready design",
+        "text": "Designed for your business and to look good on any screen."
+      },
+      "seo": {
+        "title": "Basic SEO and analytics",
+        "text": "Built so Google understands it and you can measure visits."
+      },
+      "forms": {
+        "title": "Connected forms",
+        "text": "Leads reach your email or CRM, with no copying by hand."
+      },
+      "payments": {
+        "title": "Secure payments with Stripe",
+        "text": "For online shops: catalogue, cart and card payments."
+      },
+      "panel": {
+        "title": "Management dashboard",
+        "text": "To manage products and orders yourself."
+      },
+      "users": {
+        "title": "Users and permissions",
+        "text": "In custom apps, each person only sees and does what they should."
+      },
+      "languages": {
+        "title": "In Spanish and English",
+        "text": "The business website includes both languages."
+      },
+      "speed": {
+        "title": "Ready to automate",
+        "text": "Built with modern technology and ready to plug into your automations."
+      }
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "AI automation and web development in Alicante | TheDM",
+      "description": "AI automation and custom web development for small businesses in Alicante, across Spain and abroad. Fixed quote before we start and direct contact.",
+      "imageAlt": "TheDM · Dani Domenech: AI automation and web development in Alicante",
+      "breadcrumb": "Home"
+    },
+    "automation": {
+      "title": "AI process automation in Alicante, Spain | TheDM",
+      "description": "I automate repetitive processes with AI and n8n: WhatsApp, invoices, CRM and email. For small businesses in Spain and abroad. From €190.",
+      "imageAlt": "Diagram of an AI automation: form, AI, CRM and WhatsApp alert",
+      "breadcrumb": "Automation",
+      "serviceName": "AI process automation",
+      "serviceType": "Business process automation"
+    },
+    "web": {
+      "title": "Web development in Alicante: sites, shops, apps | TheDM",
+      "description": "Custom web development in Alicante: landing pages, business websites, online shops and apps. From €490, with a fixed quote.",
+      "imageAlt": "Example of a custom online shop and order dashboard",
+      "breadcrumb": "Web development",
+      "serviceName": "Custom web and application development",
+      "serviceType": "Web development"
+    },
+    "conditions": {
+      "title": "Pricing terms | TheDM",
+      "description": "Pricing terms of TheDM · Dani Domenech: starting prices, VAT and third-party tools.",
+      "imageAlt": "TheDM · Dani Domenech",
+      "breadcrumb": "Terms"
+    },
+    "person": {
+      "jobTitle": "Full-stack developer and AI automation specialist"
+    }
   }
 }

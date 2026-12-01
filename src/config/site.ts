@@ -1,5 +1,9 @@
+import { formatPrice } from 'utils/formatPrice';
+
 export const CONTACT = {
   email: 'domenechmorenodaniel@gmail.com',
+  phone: '+34653582886',
+  phoneDisplay: '+34 653 58 28 86',
   whatsapp: 'https://wa.me/34653582886',
   linkedin: 'https://www.linkedin.com/in/dani-domenech-moreno-05aa011a8',
   formEndpoint: 'https://formspree.io/f/mkgzewkd',
@@ -45,3 +49,6 @@ export const DEMOS: Demo[] = [
   { id: 'documents' },
   { id: 'digest' },
 ];
+
+export const webPrices = (language: string) =>
+  Object.fromEntries(WEB_PLANS.flatMap((plan) => (plan.price === undefined ? [] : [[plan.id, formatPrice(plan.price, language)]])));

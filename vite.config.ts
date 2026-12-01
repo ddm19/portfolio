@@ -3,11 +3,15 @@ import react from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { resolve } from "path";
 
-// https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild, isPreview }) => ({
+  appType: isPreview ? "mpa" : "spa",
   plugins: [react(), tsconfigPaths()],
   build: {
-    outDir: "./build",
+    outDir: isSsrBuild ? "./build-ssr" : "./build",
+    manifest: !isSsrBuild,
+  },
+  ssr: {
+    noExternal: true,
   },
   resolve: {
     alias: {
@@ -15,5 +19,4 @@ export default defineConfig({
       "@sass": resolve(__dirname, "src/styles"),
     },
   },
-
-});
+}));

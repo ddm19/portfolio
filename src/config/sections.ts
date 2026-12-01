@@ -3,15 +3,11 @@ export const SECTION_IDS = {
   services: 'servicios',
   problems: 'problemas',
   demos: 'demos',
-  plans: 'planes',
+  plans: 'precios',
   process: 'como-trabajo',
-  web: 'desarrollo-web',
+  includes: 'incluye',
   projects: 'proyectos',
   about: 'sobre-mi',
   faq: 'preguntas',
   contact: 'contacto',
 } as const;
-
-export const NAV_ITEMS = ['services', 'plans', 'web', 'projects', 'about', 'contact'] as const;
-
-export const FOOTER_ITEMS = ['services', 'demos', 'plans', 'web', 'process', 'projects', 'about', 'faq', 'contact'] as const;

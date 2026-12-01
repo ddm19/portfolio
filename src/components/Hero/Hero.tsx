@@ -1,52 +1,57 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faArrowDown, faCheck } from '@fortawesome/free-solid-svg-icons';
-import { AUTOMATION_PLANS, minPrice } from 'config/site';
+import { minPrice } from 'config/site';
+import type { Plan } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
 import { formatPrice } from 'utils/formatPrice';
 import { whatsappLink } from 'utils/whatsappLink';
 import ButtonLink from 'components/ui/ButtonLink';
 import Tilt from 'components/ui/Tilt';
-import HeroFlow from './HeroFlow';
 import styles from './Hero.module.scss';
 
-const TRUST_ITEMS = ['price', 'call', 'delivery'] as const;
-const MIN_PRICE = minPrice(AUTOMATION_PLANS);
+interface HeroProps {
+  namespace: 'hero' | 'webHero';
+  plans: Plan<string>[];
+  visual: ReactNode;
+}
 
-export default function Hero() {
+const TRUST_ITEMS = ['price', 'call', 'delivery'] as const;
+
+export default function Hero({ namespace, plans, visual }: HeroProps) {
   const { t, i18n } = useTranslation();
+  const price = formatPrice(minPrice(plans), i18n.language);
 
   return (
     <section id={SECTION_IDS.home} className={styles.hero}>
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>{t('hero.eyebrow')}</p>
+          <p className={styles.eyebrow}>{t(`${namespace}.eyebrow`)}</p>
           <h1 className={styles.title}>
-            {t('hero.titleStart')} <span className={styles.highlight}>{t('hero.titleHighlight')}</span>
+            {t(`${namespace}.titleStart`)} <span className={styles.highlight}>{t(`${namespace}.titleHighlight`)}</span>
           </h1>
-          <p className={styles.subtitle}>{t('hero.subtitle')}</p>
+          <p className={styles.subtitle}>{t(`${namespace}.subtitle`)}</p>
           <div className={styles.actions}>
-            <ButtonLink href={whatsappLink(t('contact.whatsappDefault'))} external>
-              <FontAwesomeIcon icon={faWhatsapp} /> {t('hero.ctaPrimary')}
+            <ButtonLink href={whatsappLink(t(`${namespace}.whatsappMessage`))} external>
+              <FontAwesomeIcon icon={faWhatsapp} /> {t(`${namespace}.ctaPrimary`)}
             </ButtonLink>
             <ButtonLink href={`#${SECTION_IDS.plans}`} variant="secondary">
-              {t('hero.ctaSecondary')} <FontAwesomeIcon icon={faArrowDown} />
+              {t(`${namespace}.ctaSecondary`)} <FontAwesomeIcon icon={faArrowDown} />
             </ButtonLink>
           </div>
           <ul className={styles.trust}>
             {TRUST_ITEMS.map((item) => (
               <li key={item}>
-                <FontAwesomeIcon icon={faCheck} className={styles.trustIcon} /> {t(`hero.trust.${item}`, { price: formatPrice(MIN_PRICE, i18n.language) })}
+                <FontAwesomeIcon icon={faCheck} className={styles.trustIcon} /> {t(`${namespace}.trust.${item}`, { price })}
               </li>
             ))}
           </ul>
         </div>
 
         <Tilt className={styles.visual} max={4}>
-          <figure aria-label={t('hero.flow.label')}>
-            <HeroFlow />
-          </figure>
+          <figure aria-label={t(`${namespace}.visualLabel`)}>{visual}</figure>
         </Tilt>
       </div>
     </section>

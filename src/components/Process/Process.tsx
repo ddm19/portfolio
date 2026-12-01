@@ -6,8 +6,13 @@ import { RevealGroup, RevealItem } from 'components/ui/Reveal';
 import styles from './Process.module.scss';
 
 const STEPS = ['call', 'proposal', 'build', 'delivery'] as const;
+const NAMESPACES = { automation: 'steps', web: 'webSteps' } as const;
 
-export default function Process() {
+interface ProcessProps {
+  variant: 'automation' | 'web';
+}
+
+export default function Process({ variant }: ProcessProps) {
   const { t } = useTranslation();
 
   return (
@@ -27,9 +32,9 @@ export default function Process() {
             )}
             <span className={styles.number}>{index + 1}</span>
             <div>
-              <p className={styles.when}>{t(`process.steps.${step}.when`)}</p>
-              <h3 className={styles.title}>{t(`process.steps.${step}.title`)}</h3>
-              <p className={styles.description}>{t(`process.steps.${step}.description`)}</p>
+              <p className={styles.when}>{t(`process.${NAMESPACES[variant]}.${step}.when`)}</p>
+              <h3 className={styles.title}>{t(`process.${NAMESPACES[variant]}.${step}.title`)}</h3>
+              <p className={styles.description}>{t(`process.${NAMESPACES[variant]}.${step}.description`)}</p>
             </div>
           </RevealItem>
         ))}

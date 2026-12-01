@@ -3,13 +3,16 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
-import { FOOTER_ITEMS, SECTION_IDS } from 'config/sections';
+import { navItems } from 'config/navigation';
+import { ROUTES } from 'router/routes';
+import { useRouter } from 'router/context';
+import Link from 'router/Link';
 import { whatsappLink } from 'utils/whatsappLink';
-import Conditions from './Conditions';
 import styles from './Footer.module.scss';
 
 export default function Footer() {
   const { t } = useTranslation();
+  const { routeId } = useRouter();
 
   const contactLinks = [
     { href: whatsappLink(t('contact.whatsappDefault')), icon: faWhatsapp, label: 'WhatsApp', external: true },
@@ -21,12 +24,12 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandBlock}>
-          <a href={`#${SECTION_IDS.home}`} className={styles.brand}>
+          <Link href={ROUTES.home} className={styles.brand}>
             <img src="/logo-80.webp" alt="" width={40} height={36} loading="lazy" />
             <span>
               The<span className={styles.accent}>DM</span>
             </span>
-          </a>
+          </Link>
           <p className={styles.tagline}>{t('footer.tagline')}</p>
           <p className={styles.location}>
             <FontAwesomeIcon icon={faLocationDot} /> {t('footer.location')}
@@ -36,9 +39,9 @@ export default function Footer() {
         <nav aria-label={t('footer.sectionsLabel')}>
           <p className={styles.heading}>{t('footer.sections')}</p>
           <ul className={`${styles.links} ${styles.columns}`}>
-            {FOOTER_ITEMS.map((item) => (
-              <li key={item}>
-                <a href={`#${SECTION_IDS[item]}`}>{t(`header.nav.${item}`)}</a>
+            {navItems(routeId).map(({ key, href }) => (
+              <li key={key}>
+                <Link href={href}>{t(`header.nav.${key}`)}</Link>
               </li>
             ))}
           </ul>
@@ -59,7 +62,9 @@ export default function Footer() {
       </div>
       <div className={styles.bottom}>
         <p>© {new Date().getFullYear()} Dani Domenech · TheDM</p>
-        <Conditions />
+        <Link href={ROUTES.conditions} className={styles.conditionsLink}>
+          {t('conditions.link')}
+        </Link>
       </div>
     </footer>
   );

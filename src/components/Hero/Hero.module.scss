@@ -28,6 +28,30 @@
     }
 }
 
+.centered
+{
+    padding-bottom: var(--spacing-3);
+    text-align: center;
+
+    .copy
+    {
+        max-width: 56rem;
+        margin: 0 auto;
+    }
+
+    .subtitle
+    {
+        margin-inline: auto;
+        max-width: 46rem;
+    }
+
+    .actions,
+    .trust
+    {
+        justify-content: center;
+    }
+}
+
 .inner
 {
     max-width: var(--container-2xl);

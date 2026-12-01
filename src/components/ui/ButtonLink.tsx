@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'router/Link';
 import styles from './ButtonLink.module.scss';
 
 interface ButtonLinkProps {
@@ -10,13 +11,19 @@ interface ButtonLinkProps {
 }
 
 export default function ButtonLink({ href, children, variant = 'primary', external = false, block = false }: ButtonLinkProps) {
+  const className = `${styles.button} ${styles[variant]} ${block ? styles.block : ''}`;
+
+  if (external) {
+    return (
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <a
-      href={href}
-      className={`${styles.button} ${styles[variant]} ${block ? styles.block : ''}`}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
+    <Link href={href} className={className}>
       {children}
-    </a>
+    </Link>
   );
 }

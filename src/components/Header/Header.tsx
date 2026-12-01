@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { NAV_ITEMS, SECTION_IDS } from 'config/sections';
+import { navItems } from 'config/navigation';
+import { useRouter } from 'router/context';
+import Link from 'router/Link';
 import { whatsappLink } from 'utils/whatsappLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import styles from './Header.module.scss';
 
 export default function Header() {
   const { t } = useTranslation();
+  const { routeId } = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -32,7 +35,7 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${scrolled || open ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
-        <a href={`#${SECTION_IDS.home}`} className={styles.brand} onClick={() => setOpen(false)}>
+        <Link href="/" className={styles.brand} aria-label={t('header.home')} onClick={() => setOpen(false)}>
           <img src="/logo-80.webp" alt="" width={40} height={36} />
           <span className={styles.brandText}>
             <span>
@@ -40,15 +43,20 @@ export default function Header() {
             </span>
             <span className={styles.brandName}>Dani Domenech</span>
           </span>
-        </a>
+        </Link>
 
         <nav id="main-nav" className={`${styles.nav} ${open ? styles.navOpen : ''}`} aria-label={t('header.navLabel')}>
           <ul className={styles.navList}>
-            {NAV_ITEMS.map((item) => (
-              <li key={item}>
-                <a href={`#${SECTION_IDS[item]}`} className={styles.navLink} onClick={() => setOpen(false)}>
-                  {t(`header.nav.${item}`)}
-                </a>
+            {navItems(routeId).map(({ key, href, route }) => (
+              <li key={key}>
+                <Link
+                  href={href}
+                  className={`${styles.navLink} ${route === routeId ? styles.navActive : ''}`}
+                  aria-current={route === routeId ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {t(`header.nav.${key}`)}
+                </Link>
               </li>
             ))}
           </ul>
