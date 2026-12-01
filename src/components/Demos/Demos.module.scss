@@ -3,12 +3,12 @@
 .grid
 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-1-5);
 
     @include tablet
     {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -19,6 +19,20 @@
     padding: var(--spacing-2);
     display: flex;
     flex-direction: column;
+    gap: var(--spacing-1-5);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover
+    {
+        transform: translateY(-4px);
+        border-color: var(--color-border-strong);
+        box-shadow: var(--shadow-glow);
+    }
+
+    @include mobile
+    {
+        padding: var(--spacing-1-5);
+    }
 }
 
 .number
@@ -35,6 +49,7 @@
     margin-top: var(--spacing-xs);
     font-size: var(--font-2xl);
     line-height: 1.25;
+    text-wrap: balance;
 }
 
 .result
@@ -46,34 +61,70 @@
 .flow
 {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-sm);
-    margin: var(--spacing-1-5) 0;
+    display: grid;
+    gap: var(--spacing-1);
+    padding: var(--spacing-1);
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(circle at 1px 1px, rgba(243, 238, 242, 0.07) 1px, transparent 0) 0 0 / 16px 16px,
+        var(--color-surface);
+    border: 1px solid var(--color-border);
 }
 
-.flowStep
+.step
 {
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-1);
     font-size: var(--font-sm);
     font-weight: 600;
 
-    span
+    &:not(:last-child)::before
     {
-        padding: 0.3rem 0.7rem;
-        border-radius: var(--radius-full);
-        background: var(--color-surface-raised);
-        border: 1px solid var(--color-border);
+        content: '';
+        position: absolute;
+        left: 1.125rem;
+        top: 2.25rem;
+        width: 2px;
+        height: var(--spacing-1);
+        background: var(--color-border-strong);
+    }
+
+    &:not(:last-child)::after
+    {
+        content: '';
+        position: absolute;
+        left: calc(1.125rem - 2px);
+        top: 2.25rem;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--color-highlight);
+        box-shadow: 0 0 8px var(--color-highlight);
+        opacity: 0;
+        animation: drop var(--cycle) linear var(--delay) infinite;
     }
 }
 
-.flowArrow
+.stepIcon
 {
-    color: var(--color-highlight);
-    font-size: var(--font-xs);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-brand-strong);
+    animation: activate var(--cycle) linear var(--delay) infinite;
+}
+
+.stepLabel
+{
+    line-height: 1.3;
 }
 
 .actions
@@ -85,9 +136,48 @@
     gap: var(--spacing-1);
 }
 
-.pending
+@keyframes drop
 {
-    margin-top: var(--spacing-sm);
-    font-size: var(--font-xs);
-    color: var(--color-text-subtle);
+    0%,
+    10%
+    {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    14%
+    {
+        opacity: 1;
+    }
+
+    28%
+    {
+        opacity: 1;
+        transform: translateY(calc(var(--spacing-1) - 6px));
+    }
+
+    32%,
+    100%
+    {
+        opacity: 0;
+        transform: translateY(calc(var(--spacing-1) - 6px));
+    }
+}
+
+@keyframes activate
+{
+    0%,
+    14%,
+    100%
+    {
+        color: var(--color-brand-strong);
+        border-color: var(--color-border-strong);
+    }
+
+    4%,
+    10%
+    {
+        color: var(--color-highlight);
+        border-color: var(--color-highlight);
+    }
 }

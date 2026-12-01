@@ -1,66 +1,68 @@
+import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
-import { faArrowUpRightFromSquare, faLock } from '@fortawesome/free-solid-svg-icons';
-import { CONTACT } from 'config/site';
+import { faArrowUpRightFromSquare, faCheck, faLock } from '@fortawesome/free-solid-svg-icons';
 import { PROJECTS } from 'config/projects';
+import type { MockupId } from 'config/projects';
 import { SECTION_IDS } from 'config/sections';
 import Section from 'components/ui/Section';
 import ButtonLink from 'components/ui/ButtonLink';
+import Tilt from 'components/ui/Tilt';
+import { RevealGroup, RevealItem } from 'components/ui/Reveal';
+import DocumentsMockup from './mockups/DocumentsMockup';
+import LogisticsMockup from './mockups/LogisticsMockup';
 import styles from './Projects.module.scss';
+
+const MOCKUPS: Record<MockupId, ComponentType> = {
+  documents: DocumentsMockup,
+  logistics: LogisticsMockup,
+};
 
 export default function Projects() {
   const { t } = useTranslation();
 
   return (
     <Section id={SECTION_IDS.projects} tone="raised" eyebrow={t('projects.eyebrow')} title={t('projects.title')} subtitle={t('projects.subtitle')}>
-      <div className={styles.grid}>
+      <RevealGroup className={styles.grid}>
         {PROJECTS.map((project) => {
-          const tags = project.confidential
-            ? (t(`projects.items.${project.id}.features`, { returnObjects: true }) as string[])
-            : project.stack ?? [];
+          const Mockup = project.mockup ? MOCKUPS[project.mockup] : null;
+          const features = t(`projects.items.${project.id}.features`, { returnObjects: true }) as string[];
           return (
-            <article key={project.id} className={styles.card}>
-              <div className={styles.media}>
-                <img src={project.image} alt={t(`projects.items.${project.id}.alt`)} loading="lazy" width={640} height={360} />
+            <RevealItem as="article" key={project.id} className={styles.card}>
+              <Tilt className={styles.media} max={5}>
+                {Mockup ? (
+                  <Mockup />
+                ) : (
+                  project.image && <img src={project.image} alt={t(`projects.items.${project.id}.alt`)} loading="lazy" width={640} height={400} />
+                )}
                 {project.confidential && (
                   <span className={styles.badge}>
                     <FontAwesomeIcon icon={faLock} /> {t('projects.confidential')}
                   </span>
                 )}
-              </div>
+              </Tilt>
               <div className={styles.body}>
+                <p className={styles.kind}>{t(`projects.items.${project.id}.kind`)}</p>
                 <h3 className={styles.title}>{t(`projects.items.${project.id}.title`)}</h3>
                 <p className={styles.description}>{t(`projects.items.${project.id}.description`)}</p>
-                <ul className={styles.tags}>
-                  {tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
+                <ul className={styles.features}>
+                  {features.map((feature) => (
+                    <li key={feature}>
+                      <FontAwesomeIcon icon={faCheck} className={styles.check} /> {feature}
+                    </li>
                   ))}
                 </ul>
-                {(project.demoUrl || project.codeUrl) && (
-                  <div className={styles.links}>
-                    {project.demoUrl && (
-                      <ButtonLink href={project.demoUrl} variant="ghost" external>
-                        {t('projects.visit')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-                      </ButtonLink>
-                    )}
-                    {project.codeUrl && (
-                      <ButtonLink href={project.codeUrl} variant="ghost" external>
-                        <FontAwesomeIcon icon={faGithub} /> {t('projects.code')}
-                      </ButtonLink>
-                    )}
-                  </div>
+                {project.url && (
+                  <ButtonLink href={project.url} variant="ghost" external>
+                    {t('projects.visit')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                  </ButtonLink>
                 )}
               </div>
-            </article>
+            </RevealItem>
           );
         })}
-      </div>
-      <p className={styles.more}>
-        <ButtonLink href={CONTACT.github} variant="secondary" external>
-          <FontAwesomeIcon icon={faGithub} /> {t('projects.more')}
-        </ButtonLink>
-      </p>
+      </RevealGroup>
+      {PROJECTS.some((project) => project.mockup) && <p className={styles.note}>{t('projects.mockupNote')}</p>}
     </Section>
   );
 }

@@ -1,15 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faArrowDown, faCheck, faEnvelopeOpenText } from '@fortawesome/free-solid-svg-icons';
+import { faArrowDown, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { AUTOMATION_PLANS } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
 import { formatPrice } from 'utils/formatPrice';
 import { whatsappLink } from 'utils/whatsappLink';
 import ButtonLink from 'components/ui/ButtonLink';
+import Tilt from 'components/ui/Tilt';
+import HeroFlow from './HeroFlow';
 import styles from './Hero.module.scss';
 
-const FLOW_STEPS = ['saved', 'replied', 'notified'] as const;
 const TRUST_ITEMS = ['price', 'call', 'delivery'] as const;
 const MIN_PRICE = Math.min(...AUTOMATION_PLANS.filter((plan) => !plan.perDay).map((plan) => plan.price));
 
@@ -42,28 +43,11 @@ export default function Hero() {
           </ul>
         </div>
 
-        <figure className={styles.flow} aria-label={t('hero.flow.label')}>
-          <div className={styles.incoming}>
-            <span className={styles.incomingIcon}>
-              <FontAwesomeIcon icon={faEnvelopeOpenText} />
-            </span>
-            <div>
-              <p className={styles.incomingMeta}>{t('hero.flow.source')}</p>
-              <p className={styles.incomingText}>{t('hero.flow.message')}</p>
-            </div>
-          </div>
-          <ol className={styles.steps}>
-            {FLOW_STEPS.map((step) => (
-              <li key={step} className={styles.step}>
-                <span className={styles.stepIcon}>
-                  <FontAwesomeIcon icon={faCheck} />
-                </span>
-                {t(`hero.flow.steps.${step}`)}
-              </li>
-            ))}
-          </ol>
-          <figcaption className={styles.caption}>{t('hero.flow.caption')}</figcaption>
-        </figure>
+        <Tilt className={styles.visual} max={4}>
+          <figure aria-label={t('hero.flow.label')}>
+            <HeroFlow />
+          </figure>
+        </Tilt>
       </div>
     </section>
   );

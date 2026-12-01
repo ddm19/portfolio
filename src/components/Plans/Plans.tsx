@@ -6,6 +6,7 @@ import { SECTION_IDS } from 'config/sections';
 import { formatPrice } from 'utils/formatPrice';
 import { whatsappLink } from 'utils/whatsappLink';
 import Section from 'components/ui/Section';
+import { Reveal, RevealGroup } from 'components/ui/Reveal';
 import PlanCard from './PlanCard';
 import styles from './Plans.module.scss';
 
@@ -14,7 +15,7 @@ export default function Plans() {
 
   return (
     <Section id={SECTION_IDS.plans} eyebrow={t('plans.eyebrow')} title={t('plans.title')} subtitle={t('plans.subtitle')}>
-      <div className={styles.grid}>
+      <RevealGroup className={styles.grid}>
         {AUTOMATION_PLANS.map((plan) => {
           const name = t(`plans.items.${plan.id}.name`);
           return (
@@ -33,9 +34,9 @@ export default function Plans() {
             />
           );
         })}
-      </div>
+      </RevealGroup>
 
-      <aside className={styles.maintenance}>
+      <Reveal as="aside" className={styles.maintenance}>
         <FontAwesomeIcon icon={faShieldHalved} className={styles.maintenanceIcon} />
         <div>
           <h3 className={styles.maintenanceTitle}>
@@ -43,7 +44,7 @@ export default function Plans() {
           </h3>
           <p className={styles.maintenanceText}>{t('plans.maintenance.description')}</p>
         </div>
-      </aside>
+      </Reveal>
 
       <p className={styles.note}>{t('pricing.note')}</p>
     </Section>

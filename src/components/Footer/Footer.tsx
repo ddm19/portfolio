@@ -1,40 +1,65 @@
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub, faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
+import { NAV_ITEMS, SECTION_IDS } from 'config/sections';
+import { whatsappLink } from 'utils/whatsappLink';
 import styles from './Footer.module.scss';
-
-const LINKS = [
-  { href: CONTACT.whatsapp, icon: faWhatsapp, label: 'WhatsApp', external: true },
-  { href: `mailto:${CONTACT.email}`, icon: faEnvelope, label: 'Email', external: false },
-  { href: CONTACT.linkedin, icon: faLinkedin, label: 'LinkedIn', external: true },
-  { href: CONTACT.github, icon: faGithub, label: 'GitHub', external: true },
-];
 
 export default function Footer() {
   const { t } = useTranslation();
 
+  const contactLinks = [
+    { href: whatsappLink(t('contact.whatsappDefault')), icon: faWhatsapp, label: 'WhatsApp', external: true },
+    { href: `mailto:${CONTACT.email}`, icon: faEnvelope, label: CONTACT.email, external: false },
+    { href: CONTACT.linkedin, icon: faLinkedin, label: 'LinkedIn', external: true },
+  ];
+
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <div>
-          <p className={styles.brand}>
-            The<span className={styles.accent}>DM</span> · Dani Domenech
-          </p>
+        <div className={styles.brandBlock}>
+          <a href={`#${SECTION_IDS.home}`} className={styles.brand}>
+            <img src="/logo-80.webp" alt="" width={40} height={36} loading="lazy" />
+            <span>
+              The<span className={styles.accent}>DM</span>
+            </span>
+          </a>
           <p className={styles.tagline}>{t('footer.tagline')}</p>
+          <p className={styles.location}>
+            <FontAwesomeIcon icon={faLocationDot} /> {t('footer.location')}
+          </p>
         </div>
-        <ul className={styles.links}>
-          {LINKS.map(({ href, icon, label, external }) => (
-            <li key={label}>
-              <a href={href} aria-label={label} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                <FontAwesomeIcon icon={icon} />
-              </a>
+
+        <nav aria-label={t('footer.sectionsLabel')}>
+          <p className={styles.heading}>{t('footer.sections')}</p>
+          <ul className={styles.links}>
+            {NAV_ITEMS.map((item) => (
+              <li key={item}>
+                <a href={`#${SECTION_IDS[item]}`}>{t(`header.nav.${item}`)}</a>
+              </li>
+            ))}
+            <li>
+              <a href={`#${SECTION_IDS.faq}`}>{t('faq.eyebrow')}</a>
             </li>
-          ))}
-        </ul>
+          </ul>
+        </nav>
+
+        <div>
+          <p className={styles.heading}>{t('footer.contact')}</p>
+          <ul className={styles.links}>
+            {contactLinks.map(({ href, icon, label, external }) => (
+              <li key={label}>
+                <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <FontAwesomeIcon icon={icon} className={styles.icon} /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <p className={styles.copy}>© {new Date().getFullYear()} TheDM</p>
+      <p className={styles.copy}>© {new Date().getFullYear()} Dani Domenech · TheDM</p>
     </footer>
   );
 }

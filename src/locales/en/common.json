@@ -35,12 +35,16 @@
       "label": "Example: a new lead is logged and answered automatically",
       "source": "New lead · website form",
       "message": "“Hallo! Ich interessiere mich für Ihre Dienstleistungen…”",
-      "steps": {
-        "saved": "Saved to your CRM with their details",
-        "replied": "Answered in German right away",
-        "notified": "Alert on your phone so you can call"
-      },
-      "caption": "Example based on demo 1."
+      "caption": "Example workflow: a lead writes in and the rest happens on its own.",
+      "status": "Active",
+      "name": "New lead → CRM and reply",
+      "nodes": {
+        "trigger": "Website form",
+        "ai": "AI detects the language and drafts",
+        "saved": "Saved to your CRM",
+        "replied": "Reply in German",
+        "notified": "WhatsApp alert for you"
+      }
     }
   },
   "problems": {
@@ -60,7 +64,9 @@
         "problem": "Information scattered across email, website and reviews",
         "solution": "A daily summary in your inbox with what matters: new leads, reviews and pending tasks."
       }
-    }
+    },
+    "before": "Today",
+    "after": "Automated"
   },
   "demos": {
     "eyebrow": "Demos",
@@ -68,7 +74,6 @@
     "subtitle": "Three typical small-business cases and how I solve them with n8n and AI. If yours looks similar, tell me about it.",
     "label": "Demo {{number}}",
     "watchVideo": "Watch video (2 min)",
-    "videoSoon": "Demo video coming soon.",
     "template": "n8n template",
     "items": {
       "leads": {
@@ -102,12 +107,13 @@
       }
     },
     "cta": "I want something like this",
-    "whatsappMessage": "Hi Dani, I'm interested in something like your demo “{{demo}}”. Can we talk?"
+    "whatsappMessage": "Hi Dani, I'm interested in something like your demo “{{demo}}”. Can we talk?",
+    "flowLabel": "Workflow steps"
   },
   "pricing": {
     "from": "from",
-    "perDay": "/ day",
-    "note": "Launch prices, VAT not included. Third-party tools (licences, server or AI) are paid separately and I list them before we start.",
+    "perDay": "/day",
+    "note": "Prices exclude VAT. Third-party tools (licences, server or AI) are paid separately and I list them before we start.",
     "whatsappMessage": "Hi Dani, I'm interested in “{{plan}}”. Can we talk?"
   },
   "plans": {
@@ -174,19 +180,23 @@
     "steps": {
       "call": {
         "title": "30-minute call",
-        "description": "You tell me which task keeps repeating and how you do it today. Free, no strings attached."
+        "description": "You tell me which task keeps repeating and how you do it today. Free, no strings attached.",
+        "when": "Free"
       },
       "proposal": {
         "title": "Fixed-price proposal",
-        "description": "What the automation will do, price and deadline, in writing before we start."
+        "description": "What the automation will do, price and deadline, in writing before we start.",
+        "when": "In writing"
       },
       "build": {
         "title": "Built in your accounts",
-        "description": "I build it on your tools and show you progress. You keep control of every account."
+        "description": "I build it on your tools and show you progress. You keep control of every account.",
+        "when": "In your accounts"
       },
       "delivery": {
         "title": "Delivery and adjustments",
-        "description": "Documentation, how-to video and adjustments included. Maintenance afterwards if you want it."
+        "description": "Documentation, how-to video and adjustments included. Maintenance afterwards if you want it.",
+        "when": "Adjustments included"
       }
     }
   },
@@ -194,7 +204,7 @@
     "eyebrow": "Websites & apps",
     "title": "I also build websites, online shops and apps",
     "subtitle": "Custom-built and ready to plug into your automations from day one.",
-    "cta": "Ask for a quote",
+    "cta": "I'm interested",
     "maintenance": "Website maintenance: {{price}}/month",
     "items": {
       "landing": {
@@ -242,12 +252,10 @@
   },
   "projects": {
     "eyebrow": "Projects",
-    "title": "Real work, in production",
-    "subtitle": "Internal tools for companies and my own products that are still running.",
+    "title": "Work for companies",
+    "subtitle": "Custom internal tools used every day.",
     "confidential": "Confidential (NDA)",
     "visit": "Visit site",
-    "code": "Code",
-    "more": "More projects on GitHub",
     "items": {
       "ndaDocuments": {
         "title": "Document management system",
@@ -257,7 +265,8 @@
           "Folders and documents",
           "Internal chat",
           "Users and permissions"
-        ]
+        ],
+        "kind": "Document management"
       },
       "ndaLogistics": {
         "title": "Delivery management app",
@@ -267,48 +276,37 @@
           "Parcel assignment",
           "Digital delivery note signature",
           "Delivery history"
-        ]
-      },
-      "bunkaDojo": {
-        "title": "Bunka Dojo",
-        "description": "Marketplace for TCG cards and board games that I co-founded and built: Stripe payments, inventory, orders and admin dashboard.",
-        "alt": "Screenshot of the Bunka Dojo website"
-      },
-      "hispania": {
-        "title": "Hispania",
-        "description": "Role-playing and D&D site with user accounts, a shop with payments, interactive maps and character sheets.",
-        "alt": "Screenshot of the Hispania website"
-      },
-      "purpleShift": {
-        "title": "Purple Shift Polls",
-        "description": "Real-time polls and voting with an admin dashboard, used for my video game's playtests.",
-        "alt": "Screenshot of Purple Shift Polls"
+        ],
+        "kind": "Logistics"
       }
-    }
+    },
+    "mockupNote": "For confidentiality, interfaces are illustrative and content is blurred."
   },
   "about": {
     "eyebrow": "About",
     "title": "Hi, I'm Dani",
-    "imageAlt": "TheDM illustration: a dragon coding on a laptop",
+    "imageAlt": "TheDM illustration: a dragon with glasses and a pencil",
     "paragraphs": [
-      "I'm a full-stack developer based in Alicante, Spain, and I've been coding since 2019. I've built internal tools for companies, such as a document management system and a delivery app, plus my own products that are still in production.",
+      "I'm a full-stack developer based in Alicante, Spain, and I've been coding since 2019. I've built internal tools for companies, such as a document manager with chat and permissions or a delivery app with digital signatures.",
       "The teams I've worked with called me “the Tinkerer”: if two programs don't talk to each other, I find a way to connect them. That's what I now do for small businesses, with n8n, APIs and AI.",
       "I work remotely, in Spanish or English, and you always talk to me directly: no salespeople, no middlemen."
     ],
-    "stats": {
+    "facts": {
       "since": {
         "value": "Since 2019",
-        "label": "building real products"
+        "label": "building software in production"
       },
-      "projects": {
-        "value": "5+",
-        "label": "own projects in production"
+      "response": {
+        "value": "< 1 day",
+        "label": "reply time on business days"
       },
-      "direct": {
-        "value": "100%",
-        "label": "direct contact with me"
+      "price": {
+        "value": "Fixed price",
+        "label": "agreed before we start"
       }
-    }
+    },
+    "location": "Alicante, Spain · working remotely",
+    "cta": "Message me"
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -338,6 +336,12 @@
         "question": "Do you work with clients outside Spain?",
         "answer": "Yes. I work remotely with businesses across Spain and, in English, with clients abroad."
       }
+    },
+    "cta": {
+      "title": "Another question?",
+      "text": "Ask me directly: I'll reply within one business day.",
+      "button": "Ask me on WhatsApp",
+      "message": "Hi Dani, I have a question about your services: "
     }
   },
   "contact": {
@@ -364,7 +368,7 @@
       },
       "message": "Which task would you like to stop doing by hand?",
       "messagePlaceholder": "For example: we copy every invoice that arrives by email into Excel by hand…",
-      "send": "Send",
+      "send": "Send message",
       "sending": "Sending…",
       "errors": {
         "name": "Please enter your name.",
@@ -381,6 +385,14 @@
     "whatsappDefault": "Hi Dani, I found you through your website. I'd like to automate this task: "
   },
   "footer": {
-    "tagline": "AI automation, websites and apps for small businesses · Alicante, Spain"
+    "tagline": "AI automation, websites and apps for small businesses.",
+    "location": "Alicante, Spain · working remotely",
+    "sections": "Sections",
+    "sectionsLabel": "Site sections",
+    "contact": "Contact"
+  },
+  "tools": {
+    "title": "Tools I work with",
+    "note": "And almost anything else you already use, as long as it has an API."
   }
 }

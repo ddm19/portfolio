@@ -35,12 +35,16 @@
       "label": "Ejemplo: un contacto nuevo se registra y se responde solo",
       "source": "Nuevo contacto · formulario web",
       "message": "«Hallo! Ich interessiere mich für Ihre Dienstleistungen…»",
-      "steps": {
-        "saved": "Guardado en tu CRM con sus datos",
-        "replied": "Respondido en alemán al momento",
-        "notified": "Aviso en tu móvil para que le llames"
-      },
-      "caption": "Ejemplo basado en la demo 1."
+      "caption": "Ejemplo de flujo: un contacto escribe y el resto pasa solo.",
+      "status": "Activo",
+      "name": "Contacto nuevo → CRM y respuesta",
+      "nodes": {
+        "trigger": "Formulario web",
+        "ai": "La IA detecta el idioma y redacta",
+        "saved": "Guardado en tu CRM",
+        "replied": "Respuesta en alemán",
+        "notified": "Aviso a tu WhatsApp"
+      }
     }
   },
   "problems": {
@@ -60,7 +64,9 @@
         "problem": "Información repartida entre email, web y reseñas",
         "solution": "Un resumen diario en tu email con lo que importa: contactos nuevos, reseñas y pendientes."
       }
-    }
+    },
+    "before": "Hoy",
+    "after": "Automatizado"
   },
   "demos": {
     "eyebrow": "Demos",
@@ -68,7 +74,6 @@
     "subtitle": "Tres casos típicos de pyme y cómo los resuelvo con n8n e IA. Si el tuyo se parece, cuéntamelo.",
     "label": "Demo {{number}}",
     "watchVideo": "Ver vídeo (2 min)",
-    "videoSoon": "Vídeo de la demo en preparación.",
     "template": "Plantilla n8n",
     "items": {
       "leads": {
@@ -102,12 +107,13 @@
       }
     },
     "cta": "Quiero algo así",
-    "whatsappMessage": "Hola Dani, me interesa algo como tu demo «{{demo}}». ¿Hablamos?"
+    "whatsappMessage": "Hola Dani, me interesa algo como tu demo «{{demo}}». ¿Hablamos?",
+    "flowLabel": "Pasos del flujo"
   },
   "pricing": {
     "from": "desde",
-    "perDay": "/ día",
-    "note": "Precios de lanzamiento, sin IVA. Las herramientas de terceros (licencias, servidor o IA) se pagan aparte y te las detallo antes de empezar.",
+    "perDay": "/día",
+    "note": "Precios sin IVA. Las herramientas de terceros (licencias, servidor o IA) se pagan aparte y te las detallo antes de empezar.",
     "whatsappMessage": "Hola Dani, me interesa «{{plan}}». ¿Hablamos?"
   },
   "plans": {
@@ -174,19 +180,23 @@
     "steps": {
       "call": {
         "title": "Llamada de 30 minutos",
-        "description": "Me cuentas qué tarea se repite y cómo la hacéis hoy. Gratis y sin compromiso."
+        "description": "Me cuentas qué tarea se repite y cómo la hacéis hoy. Gratis y sin compromiso.",
+        "when": "Gratis"
       },
       "proposal": {
         "title": "Propuesta cerrada",
-        "description": "Qué hará la automatización, precio y plazo, por escrito antes de empezar."
+        "description": "Qué hará la automatización, precio y plazo, por escrito antes de empezar.",
+        "when": "Por escrito"
       },
       "build": {
         "title": "Montaje en tus cuentas",
-        "description": "Lo construyo sobre tus herramientas y te enseño los avances. Los accesos siguen siendo tuyos."
+        "description": "Lo construyo sobre tus herramientas y te enseño los avances. Los accesos siguen siendo tuyos.",
+        "when": "En tus cuentas"
       },
       "delivery": {
         "title": "Entrega y ajustes",
-        "description": "Documentación, vídeo de uso y ajustes incluidos. Después, mantenimiento si lo quieres."
+        "description": "Documentación, vídeo de uso y ajustes incluidos. Después, mantenimiento si lo quieres.",
+        "when": "Ajustes incluidos"
       }
     }
   },
@@ -194,7 +204,7 @@
     "eyebrow": "Webs y apps",
     "title": "También desarrollo webs, tiendas y apps",
     "subtitle": "Hechas a medida y preparadas para conectarse con tus automatizaciones desde el primer día.",
-    "cta": "Pedir presupuesto",
+    "cta": "Me interesa",
     "maintenance": "Mantenimiento web: {{price}}/mes",
     "items": {
       "landing": {
@@ -242,12 +252,10 @@
   },
   "projects": {
     "eyebrow": "Proyectos",
-    "title": "Trabajo real, en producción",
-    "subtitle": "Herramientas internas para empresas y productos propios que siguen funcionando.",
+    "title": "Trabajo para empresas",
+    "subtitle": "Herramientas internas hechas a medida que se usan a diario.",
     "confidential": "Confidencial (NDA)",
     "visit": "Ver web",
-    "code": "Código",
-    "more": "Más proyectos en GitHub",
     "items": {
       "ndaDocuments": {
         "title": "Gestor documental para empresa",
@@ -257,7 +265,8 @@
           "Carpetas y documentos",
           "Chat interno",
           "Usuarios y permisos"
-        ]
+        ],
+        "kind": "Gestión documental"
       },
       "ndaLogistics": {
         "title": "App de gestión de repartos",
@@ -267,48 +276,37 @@
           "Asignación de paquetes",
           "Firma digital de albarán",
           "Histórico de entregas"
-        ]
-      },
-      "bunkaDojo": {
-        "title": "Bunka Dojo",
-        "description": "Marketplace de cartas TCG y juegos de mesa que cofundé y desarrollé: pagos con Stripe, inventario, pedidos y panel de administración.",
-        "alt": "Captura de la web de Bunka Dojo"
-      },
-      "hispania": {
-        "title": "Hispania",
-        "description": "Web de rol y D&D con usuarios, tienda con pagos, mapas interactivos y fichas de personaje.",
-        "alt": "Captura de la web de Hispania"
-      },
-      "purpleShift": {
-        "title": "Purple Shift Polls",
-        "description": "Encuestas y votaciones en tiempo real con panel de administración, usadas en el playtest de mi videojuego.",
-        "alt": "Captura de Purple Shift Polls"
+        ],
+        "kind": "Logística"
       }
-    }
+    },
+    "mockupNote": "Por confidencialidad, las interfaces son ilustrativas y el contenido aparece difuminado."
   },
   "about": {
     "eyebrow": "Sobre mí",
     "title": "Hola, soy Dani",
-    "imageAlt": "Ilustración de TheDM: un dragón programando con un portátil",
+    "imageAlt": "Ilustración de TheDM: un dragón con gafas y un lápiz",
     "paragraphs": [
-      "Soy desarrollador full-stack en Alicante y programo desde 2019. He construido herramientas internas para empresas, como un gestor documental y una app de repartos, y productos propios que siguen en producción.",
+      "Soy desarrollador full-stack en Alicante y programo desde 2019. He construido herramientas internas para empresas, como un gestor documental con chat y permisos o una app de repartos con firma digital.",
       "En los equipos en los que he trabajado me llamaban «el Cacharrero»: si dos programas no se hablan, encuentro la forma de conectarlos. Eso es lo que hago ahora para pymes, con n8n, APIs e IA.",
       "Trabajo en remoto con toda España, en español o en inglés, y siempre hablas conmigo: sin comerciales ni intermediarios."
     ],
-    "stats": {
+    "facts": {
       "since": {
         "value": "Desde 2019",
-        "label": "programando productos reales"
+        "label": "desarrollando software en producción"
       },
-      "projects": {
-        "value": "+5",
-        "label": "proyectos propios en producción"
+      "response": {
+        "value": "< 24 h",
+        "label": "de respuesta en días laborables"
       },
-      "direct": {
-        "value": "100 %",
-        "label": "trato directo conmigo"
+      "price": {
+        "value": "Precio cerrado",
+        "label": "antes de empezar"
       }
-    }
+    },
+    "location": "Alicante · en remoto para toda España",
+    "cta": "Escríbeme"
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
@@ -338,6 +336,12 @@
         "question": "¿Trabajas fuera de Alicante?",
         "answer": "Sí. Trabajo en remoto con negocios de toda España y, en inglés, con clientes de fuera."
       }
+    },
+    "cta": {
+      "title": "¿Tienes otra duda?",
+      "text": "Pregúntame directamente: te respondo en menos de 24 horas laborables.",
+      "button": "Pregúntame por WhatsApp",
+      "message": "Hola Dani, tengo una duda sobre tus servicios: "
     }
   },
   "contact": {
@@ -364,7 +368,7 @@
       },
       "message": "¿Qué tarea te gustaría dejar de hacer a mano?",
       "messagePlaceholder": "Por ejemplo: cada factura que llega por email la copiamos a mano en un Excel…",
-      "send": "Enviar",
+      "send": "Enviar mensaje",
       "sending": "Enviando…",
       "errors": {
         "name": "Escribe tu nombre.",
@@ -381,6 +385,14 @@
     "whatsappDefault": "Hola Dani, vengo de tu web. Me gustaría automatizar esta tarea: "
   },
   "footer": {
-    "tagline": "Automatizaciones con IA, webs y apps para pymes · Alicante"
+    "tagline": "Automatizaciones con IA, webs y apps para pymes.",
+    "location": "Alicante · en remoto para toda España",
+    "sections": "Secciones",
+    "sectionsLabel": "Secciones de la web",
+    "contact": "Contacto"
+  },
+  "tools": {
+    "title": "Herramientas con las que trabajo",
+    "note": "Y casi cualquier otra que ya uses, si tiene API."
   }
 }

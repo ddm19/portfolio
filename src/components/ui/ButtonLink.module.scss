@@ -11,12 +11,17 @@
     text-align: center;
     overflow-wrap: anywhere;
     border: 1px solid transparent;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
 
     &:hover
     {
-        transform: translateY(-1px);
+        transform: translateY(-2px);
+    }
+
+    &:active
+    {
+        transform: translateY(0) scale(0.98);
     }
 }
 
@@ -24,10 +29,12 @@
 {
     background: var(--color-highlight);
     color: var(--color-on-highlight);
+    box-shadow: 0 8px 24px -10px rgba(255, 212, 20, 0.55);
 
     &:hover
     {
         background: var(--color-highlight-hover);
+        box-shadow: 0 12px 28px -10px rgba(255, 212, 20, 0.75);
     }
 }
 

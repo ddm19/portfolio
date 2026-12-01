@@ -2,7 +2,6 @@ export const CONTACT = {
   email: 'domenechmorenodaniel@gmail.com',
   whatsapp: 'https://wa.me/34653582886',
   linkedin: 'https://www.linkedin.com/in/dani-domenech-moreno-05aa011a8',
-  github: 'https://github.com/ddm19',
   formEndpoint: 'https://formspree.io/f/mkgzewkd',
 };
 

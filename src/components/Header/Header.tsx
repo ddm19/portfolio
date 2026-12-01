@@ -11,6 +11,14 @@ import styles from './Header.module.scss';
 export default function Header() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -22,12 +30,15 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${scrolled || open ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
         <a href={`#${SECTION_IDS.home}`} className={styles.brand} onClick={() => setOpen(false)}>
           <img src="/logo-80.webp" alt="" width={40} height={36} />
-          <span>
-            The<span className={styles.brandAccent}>DM</span>
+          <span className={styles.brandText}>
+            <span>
+              The<span className={styles.brandAccent}>DM</span>
+            </span>
+            <span className={styles.brandName}>Dani Domenech</span>
           </span>
         </a>
 

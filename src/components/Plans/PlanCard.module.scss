@@ -8,12 +8,36 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+
+    &:hover
+    {
+        transform: translateY(-4px);
+        border-color: var(--color-border-strong);
+    }
 }
 
 .featured
 {
-    border-color: var(--color-highlight);
-    box-shadow: 0 0 0 1px var(--color-highlight), var(--shadow-card);
+    border: 1.5px solid transparent;
+    background:
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+        conic-gradient(from var(--angle), var(--color-highlight), var(--color-brand) 30%, rgba(255, 212, 20, 0.25) 55%, var(--color-brand-strong) 80%, var(--color-highlight)) border-box;
+    box-shadow: 0 0 0 1px rgba(255, 212, 20, 0.15), 0 20px 50px -20px rgba(255, 212, 20, 0.25), var(--shadow-card);
+    animation: spin 6s linear infinite;
+
+    &:hover
+    {
+        border-color: transparent;
+    }
+}
+
+@keyframes spin
+{
+    to
+    {
+        --angle: 360deg;
+    }
 }
 
 .badge

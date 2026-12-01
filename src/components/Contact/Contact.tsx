@@ -11,6 +11,7 @@ import { whatsappLink } from 'utils/whatsappLink';
 import type { ContactForm } from 'services/contact';
 import Section from 'components/ui/Section';
 import ButtonLink from 'components/ui/ButtonLink';
+import { Reveal } from 'components/ui/Reveal';
 import styles from './Contact.module.scss';
 
 const INTERESTS = ['automation', 'web', 'shop', 'app', 'other'] as const;
@@ -61,7 +62,7 @@ export default function Contact() {
   return (
     <Section id={SECTION_IDS.contact} eyebrow={t('contact.eyebrow')} title={t('contact.title')} subtitle={t('contact.subtitle')}>
       <div className={styles.layout}>
-        <aside className={styles.direct}>
+        <Reveal as="aside" className={styles.direct}>
           <h3 className={styles.directTitle}>{t('contact.direct.title')}</h3>
           <p className={styles.directText}>{t('contact.direct.description')}</p>
           <ButtonLink href={whatsappLink(t('contact.whatsappDefault'))} external block>
@@ -71,8 +72,9 @@ export default function Contact() {
             <FontAwesomeIcon icon={faEnvelope} /> {t('contact.direct.email')}
           </ButtonLink>
           <p className={styles.directEmail}>{CONTACT.email}</p>
-        </aside>
+        </Reveal>
 
+        <Reveal delay={0.1}>
         {status === 'sent' ? (
           <div className={styles.sent} role="status">
             <h3>{t('contact.sent.title')}</h3>
@@ -134,6 +136,7 @@ export default function Contact() {
             </div>
           </form>
         )}
+        </Reveal>
       </div>
     </Section>
   );

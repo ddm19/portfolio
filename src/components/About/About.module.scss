@@ -1,29 +1,120 @@
 @use '@sass/mixins' as *;
 
-.layout
+.about
 {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--spacing-3);
-    align-items: center;
-    max-width: var(--container-xl);
-    margin: 0 auto;
+    padding: var(--spacing-6) var(--spacing-2);
 
     @include mobile
     {
-        grid-template-columns: 1fr;
-        justify-items: center;
+        padding: var(--spacing-4) var(--spacing-1);
+    }
+}
+
+.inner
+{
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--spacing-4);
+    align-items: center;
+
+    @include tablet
+    {
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--spacing-2);
     }
 }
 
-.image
+.visual
 {
-    width: 13rem;
-    height: auto;
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-1);
+}
+
+.portrait
+{
+    position: relative;
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, rgba(166, 77, 121, 0.55), rgba(59, 28, 50, 0.9) 60%, var(--color-surface) 100%);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-glow);
+
+    &::before
+    {
+        content: '';
+        position: absolute;
+        inset: -12px;
+        border-radius: 50%;
+        border: 1px dashed var(--color-border-strong);
+        animation: rotate 40s linear infinite;
+    }
+
+    img
+    {
+        position: absolute;
+        inset: 6%;
+        width: 88%;
+        height: 88%;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    @include tablet
+    {
+        width: min(70%, 16rem);
+    }
+}
+
+.signature
+{
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    text-align: center;
+
+    strong
+    {
+        font-size: var(--font-lg);
+    }
+
+    span
+    {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        color: var(--color-text-muted);
+        font-size: var(--font-sm);
+    }
 }
 
 .copy
+{
+    display: grid;
+    gap: var(--spacing-1-5);
+}
+
+.eyebrow
+{
+    color: var(--color-brand-strong);
+    font-size: var(--font-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+}
+
+.title
+{
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.text
 {
     display: grid;
     gap: var(--spacing-1);
@@ -31,44 +122,65 @@
     font-size: var(--font-lg);
 }
 
+.facts
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--color-border);
+
+    @include mobile
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fact
+{
+    padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) 0;
+
+    & + &
+    {
+        padding-left: var(--spacing-1);
+        border-left: 1px solid var(--color-border);
+    }
+
+    @include mobile
+    {
+        padding: var(--spacing-sm) 0;
+
+        & + &
+        {
+            padding-left: 0;
+            border-left: 0;
+            border-top: 1px solid var(--color-border);
+        }
+    }
+}
+
+.factValue
+{
+    font-size: var(--font-xl);
+    font-weight: 800;
+    color: var(--color-highlight);
+}
+
+.factLabel
+{
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
 .links
 {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-1);
-    margin-top: var(--spacing-sm);
 }
 
-.stats
+@keyframes rotate
 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-1-5);
-    max-width: var(--container-xl);
-    margin: var(--spacing-3) auto 0;
-
-    @include mobile
+    to
     {
-        grid-template-columns: 1fr;
+        transform: rotate(360deg);
     }
-}
-
-.stat
-{
-    @include card;
-    padding: var(--spacing-1-5);
-    text-align: center;
-}
-
-.statValue
-{
-    font-size: var(--font-2xl);
-    font-weight: 800;
-    color: var(--color-highlight);
-}
-
-.statLabel
-{
-    color: var(--color-text-muted);
-    font-size: var(--font-sm);
 }

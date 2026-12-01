@@ -1,26 +1,130 @@
 @use '@sass/mixins' as *;
 
-.grid
+.note
 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--spacing-1-5);
+    font-size: var(--font-sm);
+    color: var(--color-text-subtle);
+}
 
-    @include tablet
+.list
+{
+    list-style: none;
+    display: grid;
+    gap: var(--spacing-1);
+}
+
+.row
+{
+    @include card;
+    display: flex;
+    gap: var(--spacing-1-5);
+    padding: var(--spacing-1-5);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+
+    &:hover
     {
-        grid-template-columns: repeat(2, 1fr);
+        border-color: var(--color-border-strong);
+        transform: translateX(4px);
     }
 
     @include mobile
     {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: var(--spacing-1);
     }
 }
 
-.note
+.icon
 {
-    margin-top: var(--spacing-1-5);
-    text-align: center;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-brand-darkest);
+    color: var(--color-brand-strong);
+    font-size: var(--font-xl);
+}
+
+.body
+{
+    flex: 1;
+    min-width: 0;
+}
+
+.top
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-xs) var(--spacing-1);
+}
+
+.name
+{
+    font-size: var(--font-xl);
+}
+
+.price
+{
+    white-space: nowrap;
+}
+
+.amount
+{
+    font-size: var(--font-2xl);
+    font-weight: 800;
+    color: var(--color-highlight);
+}
+
+.affix
+{
+    color: var(--color-text-muted);
     font-size: var(--font-sm);
-    color: var(--color-text-subtle);
+}
+
+.description
+{
+    margin-top: var(--spacing-xs);
+    color: var(--color-text-muted);
+}
+
+.features
+{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-1);
+
+    li
+    {
+        padding: 0.2rem 0.65rem;
+        border-radius: var(--radius-full);
+        background: var(--color-surface-raised);
+        border: 1px solid var(--color-border);
+        font-size: var(--font-xs);
+        color: var(--color-text-muted);
+    }
+}
+
+.cta
+{
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-1);
+    padding: 0.4rem 0;
+    font-weight: 700;
+    color: var(--color-brand-strong);
+    transition: color 0.2s ease, gap 0.2s ease;
+
+    &:hover
+    {
+        color: var(--color-text);
+        gap: var(--spacing-1);
+    }
 }

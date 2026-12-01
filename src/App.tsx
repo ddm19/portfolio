@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Header from 'components/Header/Header';
 import Hero from 'components/Hero/Hero';
+import Tools from 'components/Tools/Tools';
 import Problems from 'components/Problems/Problems';
 import Demos from 'components/Demos/Demos';
 import Plans from 'components/Plans/Plans';
@@ -19,21 +21,24 @@ export default function App() {
   }, []);
 
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Problems />
-        <Demos />
-        <Plans />
-        <Process />
-        <WebServices />
-        <Projects />
-        <About />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <Header />
+        <main>
+          <Hero />
+          <Tools />
+          <Problems />
+          <Demos />
+          <Plans />
+          <Process />
+          <WebServices />
+          <Projects />
+          <About />
+          <Faq />
+          <Contact />
+        </main>
+        <Footer />
+      </MotionConfig>
+    </LazyMotion>
   );
 }

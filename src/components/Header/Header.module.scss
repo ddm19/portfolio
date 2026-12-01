@@ -5,9 +5,23 @@
     position: sticky;
     top: 0;
     z-index: var(--z-sticky);
-    background: rgba(20, 20, 22, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-border);
+    background: rgba(20, 20, 22, 0.35);
+    backdrop-filter: blur(8px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scrolled
+{
+    background: rgba(20, 20, 22, 0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    border-bottom-color: var(--color-border);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+
+    .inner
+    {
+        padding-block: 0.4rem;
+    }
 }
 
 .inner
@@ -18,6 +32,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
+    transition: padding 0.3s ease;
 
     @include mobile
     {
@@ -33,6 +48,25 @@
     gap: var(--spacing-sm);
     font-weight: 800;
     font-size: var(--font-xl);
+}
+
+.brandText
+{
+    display: grid;
+    line-height: 1.1;
+}
+
+.brandName
+{
+    font-size: var(--font-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+
+    @include mobile
+    {
+        display: none;
+    }
 }
 
 .brandAccent
@@ -85,14 +119,35 @@
 
 .navLink
 {
+    position: relative;
     color: var(--color-text-muted);
     font-weight: 600;
     font-size: var(--font-sm);
     transition: color 0.2s ease;
 
+    &::after
+    {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -0.3rem;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--color-highlight);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
     &:hover
     {
         color: var(--color-text);
+
+        &::after
+        {
+            transform: scaleX(1);
+        }
     }
 
     @include tablet
@@ -100,6 +155,11 @@
         display: block;
         padding: var(--spacing-sm) 0;
         font-size: var(--font-base);
+
+        &::after
+        {
+            display: none;
+        }
     }
 }
 
