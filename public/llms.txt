@@ -4,8 +4,8 @@
 
 ## Servicios
 
-- [Automatización de procesos con IA](https://www.thedm.es/automatizaciones): flujos con n8n, Make e IA que conectan email, WhatsApp, hojas de cálculo y CRM. Automatización exprés desde 190 €; captación automática de contactos desde 390 €; extracción de datos de facturas y documentos desde 390 €; proyectos a medida con presupuesto tras una llamada gratuita. Mantenimiento mensual opcional.
-- [Desarrollo web, tiendas online y apps a medida](https://www.thedm.es/desarrollo-web): landing page desde 490 €; web corporativa desde 990 €; tienda online desde 1490 €; apps y herramientas internas a medida con presupuesto tras una llamada gratuita. Mantenimiento mensual opcional.
+- [Automatización de procesos con IA](https://www.thedm.es/automatizaciones): flujos con n8n, Make e IA que conectan email, WhatsApp, hojas de cálculo y CRM. Automatización exprés desde 190 €; captación automática de contactos desde 390 €; extracción de datos de facturas y documentos desde 390 €; proyectos a medida con presupuesto tras una llamada gratuita. Mantenimiento mensual opcional, sin permanencia.
+- [Desarrollo web, tiendas online y apps a medida](https://www.thedm.es/desarrollo-web): landing page desde 490 €; web corporativa desde 990 €; tienda online desde 1490 €; apps y herramientas internas a medida con presupuesto tras una llamada gratuita. Mantenimiento mensual opcional, sin permanencia.
 
 ## Datos
 
@@ -13,6 +13,13 @@
 - Zona: San Vicente del Raspeig y Alicante (Comunidad Valenciana, España); en remoto para España, Europa y Latinoamérica
 - Idiomas: español e inglés
 - Precios: precios de partida («desde»), sin IVA; el presupuesto final se cierra por escrito antes de empezar ([condiciones](https://www.thedm.es/condiciones))
+
+## English
+
+- [Home (English)](https://www.thedm.es/en): AI automation and custom web development for small businesses, based in San Vicente del Raspeig (Alicante, Spain).
+- [AI process automation](https://www.thedm.es/en/automation): from €190; lead capture and invoice data extraction from €390; custom projects quoted after a free call. Optional monthly maintenance, no lock-in.
+- [Web development, online shops and apps](https://www.thedm.es/en/web-development): landing page from €490, business website from €990, online shop from €1490; custom apps quoted after a free call. Optional monthly maintenance, no lock-in.
+- [Pricing terms](https://www.thedm.es/en/terms): starting prices, VAT not included.
 
 ## Contacto
 

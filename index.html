@@ -9,8 +9,7 @@
     <link rel="preload" as="image" href="/logo-80.webp" type="image/webp" />
 
     <!--app-head-->
-    <script>(function(){try{var q=new URLSearchParams(location.search).get('lang');var s=null;try{s=localStorage.getItem('i18nextLng')}catch(e){}var l=(q||s||'es').toLowerCase();if(l.indexOf('en')===0){var d=document.documentElement;d.lang='en';d.classList.add('lang-pending');setTimeout(function(){d.classList.remove('lang-pending')},2500)}}catch(e){}})();</script>
-    <style>.lang-pending body{visibility:hidden}</style>
+    <script>(function(){var q=new URLSearchParams(location.search).get('lang');if(!q)return;var m={'/':'/en','/automatizaciones':'/en/automation','/desarrollo-web':'/en/web-development','/condiciones':'/en/terms'};var p=location.pathname.replace(/\/+$/,'')||'/';var t=null;if(q==='en'&&m[p])t=m[p];if(q==='es'){for(var k in m){if(m[k]===p)t=k}}if(t)location.replace(t+location.hash)})();</script>
     <noscript><style>[style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
 
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

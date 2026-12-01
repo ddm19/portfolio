@@ -1,4 +1,5 @@
-import { ROUTES } from 'router/routes';
+import type { Language } from '../i18n';
+import { routePath } from 'router/routes';
 import type { RouteId } from 'router/routes';
 import { SECTION_IDS } from './sections';
 
@@ -9,16 +10,16 @@ const PAGE_SECTIONS: Record<RouteId, string[]> = {
   conditions: [],
 };
 
-const sectionHref = (current: RouteId, section: string) =>
-  PAGE_SECTIONS[current].includes(section) ? `#${section}` : `/#${section}`;
+const sectionHref = (current: RouteId, lang: Language, section: string) =>
+  PAGE_SECTIONS[current].includes(section) ? `#${section}` : `${routePath('home', lang)}#${section}`;
 
 export type NavKey = 'home' | 'automation' | 'web' | 'projects' | 'about' | 'contact';
 
-export const navItems = (current: RouteId): { key: NavKey; href: string; route?: RouteId }[] => [
-  { key: 'home', href: ROUTES.home, route: 'home' },
-  { key: 'automation', href: ROUTES.automation, route: 'automation' },
-  { key: 'web', href: ROUTES.web, route: 'web' },
-  { key: 'projects', href: sectionHref(current, SECTION_IDS.projects) },
-  { key: 'about', href: sectionHref(current, SECTION_IDS.about) },
-  { key: 'contact', href: sectionHref(current, SECTION_IDS.contact) },
+export const navItems = (current: RouteId, lang: Language): { key: NavKey; href: string; route?: RouteId }[] => [
+  { key: 'home', href: routePath('home', lang), route: 'home' },
+  { key: 'automation', href: routePath('automation', lang), route: 'automation' },
+  { key: 'web', href: routePath('web', lang), route: 'web' },
+  { key: 'projects', href: sectionHref(current, lang, SECTION_IDS.projects) },
+  { key: 'about', href: sectionHref(current, lang, SECTION_IDS.about) },
+  { key: 'contact', href: sectionHref(current, lang, SECTION_IDS.contact) },
 ];

@@ -1,10 +1,11 @@
 import type { TFunction } from 'i18next';
+import type { Language } from '../i18n';
 import { AUTOMATION_PLANS, CONTACT, WEB_PLANS, planPrices } from 'config/site';
 import type { Plan } from 'config/site';
 import { FAQ_KEYS } from 'config/faq';
 import type { FaqVariant } from 'config/faq';
 import type { RouteId } from 'router/routes';
-import { OG_IMAGES, SITE_URL, routeUrl } from './meta';
+import { SITE_URL, ogImage, routeMeta, routeUrl } from './meta';
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -12,21 +13,29 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BRAND = 'TheDM · Dani Domenech';
 const LANGUAGES = ['es', 'en'];
 
-const AREA_SERVED = [
-  { '@type': 'City', name: 'Alicante' },
-  { '@type': 'AdministrativeArea', name: 'Comunidad Valenciana' },
-  { '@type': 'Country', name: 'España' },
-  { '@type': 'Place', name: 'Europa' },
-  { '@type': 'Place', name: 'Latinoamérica' },
-];
+const AREA_NAMES: Record<Language, [string, string, string, string, string]> = {
+  es: ['Alicante', 'Comunidad Valenciana', 'España', 'Europa', 'Latinoamérica'],
+  en: ['Alicante', 'Valencian Community', 'Spain', 'Europe', 'Latin America'],
+};
 
-const organization = (t: TFunction) => ({
+const areaServed = (lang: Language) => {
+  const [city, region, country, europe, latam] = AREA_NAMES[lang];
+  return [
+    { '@type': 'City', name: city },
+    { '@type': 'AdministrativeArea', name: region },
+    { '@type': 'Country', name: country },
+    { '@type': 'Place', name: europe },
+    { '@type': 'Place', name: latam },
+  ];
+};
+
+const organization = (lang: Language, t: TFunction) => ({
   '@type': 'ProfessionalService',
   '@id': ORGANIZATION_ID,
   name: BRAND,
-  url: `${SITE_URL}/`,
+  url: routeUrl('home', lang),
   logo: `${SITE_URL}/logo.webp`,
-  image: OG_IMAGES.home,
+  image: ogImage('home', lang),
   description: t('seo.home.description'),
   telephone: CONTACT.phoneDisplay,
   email: CONTACT.email,
@@ -36,13 +45,13 @@ const organization = (t: TFunction) => ({
     addressRegion: 'Alicante',
     addressCountry: 'ES',
   },
-  areaServed: AREA_SERVED,
+  areaServed: areaServed(lang),
   knowsLanguage: LANGUAGES,
   founder: { '@id': PERSON_ID },
   sameAs: [CONTACT.linkedin],
   makesOffer: [
-    { '@type': 'Offer', itemOffered: { '@id': `${routeUrl('automation')}#service` } },
-    { '@type': 'Offer', itemOffered: { '@id': `${routeUrl('web')}#service` } },
+    { '@type': 'Offer', itemOffered: { '@id': `${routeUrl('automation', lang)}#service` } },
+    { '@type': 'Offer', itemOffered: { '@id': `${routeUrl('web', lang)}#service` } },
   ],
 });
 
@@ -54,7 +63,7 @@ const person = (t: TFunction) => ({
   worksFor: { '@id': ORGANIZATION_ID },
   sameAs: [CONTACT.linkedin],
   knowsLanguage: LANGUAGES,
-  knowsAbout: ['n8n', 'Make', 'Automatización de procesos', 'Inteligencia artificial', 'Desarrollo web', 'React', 'TypeScript'],
+  knowsAbout: ['n8n', 'Make', 'AI process automation', 'Web development', 'React', 'TypeScript'],
 });
 
 const website = () => ({
@@ -66,11 +75,26 @@ const website = () => ({
   publisher: { '@id': ORGANIZATION_ID },
 });
 
-const breadcrumb = (routeId: RouteId, t: TFunction) => ({
+const webPage = (routeId: RouteId, lang: Language, t: TFunction, about: string) => {
+  const meta = routeMeta(routeId, lang, t);
+  return {
+    '@type': 'WebPage',
+    '@id': `${meta.url}#webpage`,
+    url: meta.url,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': about },
+    primaryImageOfPage: ogImage(routeId, lang),
+  };
+};
+
+const breadcrumb = (routeId: RouteId, lang: Language, t: TFunction) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: t('header.nav.home'), item: routeUrl('home') },
-    { '@type': 'ListItem', position: 2, name: t(`seo.${routeId}.breadcrumb`), item: routeUrl(routeId) },
+    { '@type': 'ListItem', position: 1, name: t('header.nav.home'), item: routeUrl('home', lang) },
+    { '@type': 'ListItem', position: 2, name: t(`seo.${routeId}.breadcrumb`), item: routeUrl(routeId, lang) },
   ],
 });
 
@@ -87,10 +111,12 @@ const offers = (plans: Plan<string>[], namespace: 'plans' | 'web', t: TFunction)
   })),
 });
 
-const faqPage = (variant: FaqVariant, t: TFunction) => {
-  const prices = planPrices('es');
+const faqPage = (routeId: RouteId, variant: FaqVariant, lang: Language, t: TFunction) => {
+  const prices = planPrices(lang);
   return {
     '@type': 'FAQPage',
+    '@id': `${routeUrl(routeId, lang)}#faq`,
+    inLanguage: lang,
     mainEntity: FAQ_KEYS[variant].map((key) => ({
       '@type': 'Question',
       name: t(`faq.${variant}.${key}.question`),
@@ -99,28 +125,32 @@ const faqPage = (variant: FaqVariant, t: TFunction) => {
   };
 };
 
-const service = (routeId: 'automation' | 'web', t: TFunction) => ({
+const service = (routeId: 'automation' | 'web', lang: Language, t: TFunction) => ({
   '@type': 'Service',
-  '@id': `${routeUrl(routeId)}#service`,
+  '@id': `${routeUrl(routeId, lang)}#service`,
   name: t(`seo.${routeId}.serviceName`),
   serviceType: t(`seo.${routeId}.serviceType`),
   description: t(`seo.${routeId}.description`),
-  url: routeUrl(routeId),
-  image: OG_IMAGES[routeId],
+  url: routeUrl(routeId, lang),
+  image: ogImage(routeId, lang),
   provider: { '@id': ORGANIZATION_ID },
-  areaServed: AREA_SERVED,
+  areaServed: areaServed(lang),
   availableLanguage: LANGUAGES,
   hasOfferCatalog: routeId === 'automation' ? offers(AUTOMATION_PLANS, 'plans', t) : offers(WEB_PLANS, 'web', t),
 });
 
-export const buildSchema = (routeId: RouteId, t: TFunction) => {
+export const buildSchema = (routeId: RouteId, lang: Language, t: TFunction) => {
   switch (routeId) {
     case 'home':
-      return [website(), organization(t), person(t)];
+      return [website(), webPage('home', lang, t, ORGANIZATION_ID), organization(lang, t), person(t)];
     case 'automation':
-      return [service('automation', t), breadcrumb('automation', t), faqPage('automation', t)];
     case 'web':
-      return [service('web', t), breadcrumb('web', t), faqPage('web', t)];
+      return [
+        webPage(routeId, lang, t, `${routeUrl(routeId, lang)}#service`),
+        service(routeId, lang, t),
+        breadcrumb(routeId, lang, t),
+        faqPage(routeId, routeId, lang, t),
+      ];
     default:
       return [];
   }

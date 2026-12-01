@@ -5,20 +5,21 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { AUTOMATION_PLANS, WEB_PLANS, minPrice } from 'config/site';
 import type { Plan } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
-import { ROUTES } from 'router/routes';
+import { usePath } from 'router/context';
 import { formatPrice } from 'utils/formatPrice';
 import Section from 'components/ui/Section';
 import ButtonLink from 'components/ui/ButtonLink';
 import { RevealGroup, RevealItem } from 'components/ui/Reveal';
 import styles from './Services.module.scss';
 
-const PILLARS: { id: 'automation' | 'web'; icon: IconDefinition; plans: Plan<string>[]; target: string }[] = [
-  { id: 'automation', icon: faWandMagicSparkles, plans: AUTOMATION_PLANS, target: ROUTES.automation },
-  { id: 'web', icon: faLaptopCode, plans: WEB_PLANS, target: ROUTES.web },
+const PILLARS: { id: 'automation' | 'web'; icon: IconDefinition; plans: Plan<string>[]; target: 'automation' | 'web' }[] = [
+  { id: 'automation', icon: faWandMagicSparkles, plans: AUTOMATION_PLANS, target: 'automation' },
+  { id: 'web', icon: faLaptopCode, plans: WEB_PLANS, target: 'web' },
 ];
 
 export default function Services() {
   const { t, i18n } = useTranslation();
+  const path = usePath();
 
   return (
     <Section id={SECTION_IDS.services} eyebrow={t('services.eyebrow')} title={t('services.title')} subtitle={t('services.subtitle')}>
@@ -45,7 +46,7 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              <ButtonLink href={target} variant={id === 'automation' ? 'primary' : 'secondary'}>
+              <ButtonLink href={path(target)} variant={id === 'automation' ? 'primary' : 'secondary'}>
                 {t(`services.items.${id}.cta`)} <FontAwesomeIcon icon={faArrowRight} />
               </ButtonLink>
             </RevealItem>

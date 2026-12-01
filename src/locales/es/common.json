@@ -246,7 +246,7 @@
     "subtitle": "Webs que captan clientes, tiendas que venden online y aplicaciones que digitalizan tus procesos. Hechas a medida y listas para conectarse con tus automatizaciones.",
     "maintenance": {
       "title": "Mantenimiento mensual de tu web",
-      "description": "Opcional, para que tu web, tienda o app siga funcionando y al día después de la entrega. Te detallo qué incluye según tu proyecto.",
+      "description": "Opcional, para que tu web, tienda o app siga funcionando y al día después de la entrega. Te detallo qué incluye según tu proyecto. Sin permanencia.",
       "message": "Hola Dani, me interesa el mantenimiento de una web. ¿Me cuentas?"
     },
     "items": {
@@ -428,7 +428,7 @@
       },
       "costs": {
         "question": "¿Hay costes mensuales aparte?",
-        "answer": "El dominio, el alojamiento y servicios como la pasarela de pago se pagan aparte; te detallo el coste antes de empezar. El mantenimiento mensual es opcional."
+        "answer": "El dominio, el alojamiento y servicios como la pasarela de pago se pagan aparte; te detallo el coste antes de empezar. El mantenimiento mensual es opcional y sin permanencia."
       },
       "languages": {
         "question": "¿La web puede estar en varios idiomas?",
@@ -698,5 +698,10 @@
       "text": "Automatizo la respuesta a contactos, las facturas y los avisos con IA para que no tengas que hacerlo a mano.",
       "cta": "Ver automatizaciones con IA"
     }
+  },
+  "languageHint": {
+    "text": "This page is also available in English.",
+    "cta": "View in English",
+    "close": "Dismiss"
   }
 }

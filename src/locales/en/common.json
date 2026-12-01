@@ -243,10 +243,10 @@
   "web": {
     "eyebrow": "Web development · Pricing",
     "title": "Web development, online shops and custom applications",
-    "subtitle": "Websites that win customers, shops that sell online and apps that digitise your processes. Tailor-made and ready to plug into your automations.",
+    "subtitle": "Websites that win customers, shops that sell online and apps that digitise your processes. Tailor‑made and ready to plug into your automations.",
     "maintenance": {
       "title": "Monthly maintenance for your website",
-      "description": "Optional, to keep your website, shop or app running and up to date after delivery. I'll tell you exactly what it includes for your project.",
+      "description": "Optional, to keep your website, shop or app running and up to date after delivery. I'll tell you exactly what it includes for your project. No lock-in.",
       "message": "Hi Dani, I'm interested in website maintenance. Can you tell me more?"
     },
     "items": {
@@ -394,7 +394,7 @@
       },
       "support": {
         "question": "What if something stops working?",
-        "answer": "Every plan includes an adjustment period. After that you can take the monthly maintenance or ask me for one-off fixes."
+        "answer": "Every plan includes an adjustment period. After that you can take the monthly maintenance or ask me for one‑off fixes."
       },
       "remote": {
         "question": "Do you work with clients outside Spain?",
@@ -428,7 +428,7 @@
       },
       "costs": {
         "question": "Are there extra monthly costs?",
-        "answer": "The domain, hosting and services such as the payment gateway are paid separately; I give you the cost before we start. Monthly maintenance is optional."
+        "answer": "The domain, hosting and services such as the payment gateway are paid separately; I give you the cost before we start. Monthly maintenance is optional, with no lock-in."
       },
       "languages": {
         "question": "Can the website be in several languages?",
@@ -510,7 +510,7 @@
       },
       "web": {
         "title": "Custom web and app development",
-        "text": "Your business online, fast and tailor-made: to win customers, sell online or digitise an internal process.",
+        "text": "Your business online, fast and tailor‑made: to win customers, sell online or digitise an internal process.",
         "examples": [
           "Landing pages and business websites that capture leads",
           "Online shops with secure payments and order management",
@@ -534,7 +534,7 @@
     "eyebrow": "Custom web development · Alicante, Spain",
     "titleStart": "Web development in Alicante:",
     "titleHighlight": "custom websites, online shops and apps.",
-    "subtitle": "Tailor-made design and development to win customers, sell online or digitise your internal processes. Fast, mobile-ready and ready to plug into your automations.",
+    "subtitle": "Tailor‑made design and development to win customers, sell online or digitise your internal processes. Fast, mobile-ready and ready to plug into your automations.",
     "ctaPrimary": "Tell me what you need",
     "ctaSecondary": "See pricing",
     "whatsappMessage": "Hi Dani, I found you through your website. I need a website, shop or app: ",
@@ -698,5 +698,10 @@
       "text": "I automate lead replies, invoices and alerts with AI so you don't have to do them by hand.",
       "cta": "See AI automation"
     }
+  },
+  "languageHint": {
+    "text": "This page is also available in English.",
+    "cta": "View in English",
+    "close": "Dismiss"
   }
 }

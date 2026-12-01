@@ -4,15 +4,15 @@ import { faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
 import { navItems } from 'config/navigation';
-import { ROUTES } from 'router/routes';
-import { useRouter } from 'router/context';
+import { usePath, useRouter } from 'router/context';
 import Link from 'router/Link';
 import { whatsappLink } from 'utils/whatsappLink';
 import styles from './Footer.module.scss';
 
 export default function Footer() {
   const { t } = useTranslation();
-  const { routeId } = useRouter();
+  const { routeId, lang } = useRouter();
+  const path = usePath();
 
   const contactLinks = [
     { href: whatsappLink(t('contact.whatsappDefault')), icon: faWhatsapp, label: 'WhatsApp', external: true },
@@ -25,7 +25,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandBlock}>
-          <Link href={ROUTES.home} className={styles.brand}>
+          <Link href={path('home')} className={styles.brand}>
             <img src="/logo-80.webp" alt="" width={40} height={36} loading="lazy" />
             <span>
               The<span className={styles.accent}>DM</span>
@@ -40,7 +40,7 @@ export default function Footer() {
         <nav aria-label={t('footer.sectionsLabel')}>
           <p className={styles.heading}>{t('footer.sections')}</p>
           <ul className={`${styles.links} ${styles.columns}`}>
-            {navItems(routeId).map(({ key, href }) => (
+            {navItems(routeId, lang).map(({ key, href }) => (
               <li key={key}>
                 <Link href={href}>{t(`header.nav.${key}`)}</Link>
               </li>
@@ -63,7 +63,7 @@ export default function Footer() {
       </div>
       <div className={styles.bottom}>
         <p>© {new Date().getFullYear()} Dani Domenech · TheDM</p>
-        <Link href={ROUTES.conditions} className={styles.conditionsLink}>
+        <Link href={path('conditions')} className={styles.conditionsLink}>
           {t('conditions.link')}
         </Link>
       </div>

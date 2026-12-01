@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { setLanguage } from '../i18n';
+import type { Language } from '../i18n';
 import { PAGE_LOADERS } from 'pages/loaders';
-import { routeMeta } from 'seo/meta';
+import { routeMeta, routeUrl } from 'seo/meta';
 import { RouterContext } from './context';
 import { matchRoute } from './routes';
 import type { RouteId } from './routes';
 
 interface RouterProviderProps {
   initialRoute: RouteId;
+  initialLang: Language;
   initialPage: ComponentType;
   children: (Page: ComponentType) => ReactNode;
 }
 
-const setMeta = (selector: string, attribute: string, value: string) => {
+const setAttribute = (selector: string, attribute: string, value: string) => {
   document.head.querySelector(selector)?.setAttribute(attribute, value);
 };
 
@@ -27,27 +30,26 @@ const scrollToHash = (hash: string, behavior: ScrollBehavior) => {
   }
 };
 
-export default function RouterProvider({ initialRoute, initialPage, children }: RouterProviderProps) {
-  const { t, i18n } = useTranslation();
-  const [route, setRoute] = useState({ id: initialRoute, Page: initialPage, hash: '' });
+export default function RouterProvider({ initialRoute, initialLang, initialPage, children }: RouterProviderProps) {
+  const { t } = useTranslation();
+  const [route, setRoute] = useState({ id: initialRoute, lang: initialLang, Page: initialPage, hash: '' });
   const pendingScroll = useRef(false);
 
   const go = useCallback(async (url: URL, push: boolean) => {
-    const id = matchRoute(url.pathname);
-    if (!id) {
+    const match = matchRoute(url.pathname);
+    if (!match) {
       window.location.assign(url.href);
       return;
     }
-    const { default: Page } = await PAGE_LOADERS[id]();
+    const [{ default: Page }] = await Promise.all([PAGE_LOADERS[match.routeId](), setLanguage(match.lang)]);
     if (push) window.history.pushState({}, '', url.href);
     pendingScroll.current = true;
-    setRoute({ id, Page, hash: url.hash });
+    setRoute({ id: match.routeId, lang: match.lang, Page, hash: url.hash });
   }, []);
 
   const navigate = useCallback(
     (href: string) => {
       const url = new URL(href, window.location.href);
-      if (!url.search) url.search = window.location.search;
       if (url.pathname === window.location.pathname) {
         window.history.pushState({}, '', url.href);
         scrollToHash(url.hash, 'smooth');
@@ -72,18 +74,21 @@ export default function RouterProvider({ initialRoute, initialPage, children }: 
   }, [route]);
 
   useEffect(() => {
-    const meta = routeMeta(route.id, t);
+    const meta = routeMeta(route.id, route.lang, t);
     document.title = meta.title;
-    document.documentElement.lang = i18n.language.startsWith('en') ? 'en' : 'es';
-    setMeta('meta[name="description"]', 'content', meta.description);
-    setMeta('link[rel="canonical"]', 'href', meta.url);
-    setMeta('meta[property="og:title"]', 'content', meta.title);
-    setMeta('meta[property="og:description"]', 'content', meta.description);
-    setMeta('meta[property="og:url"]', 'content', meta.url);
-    setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
-  }, [route.id, t, i18n.language]);
+    document.documentElement.lang = route.lang;
+    setAttribute('meta[name="description"]', 'content', meta.description);
+    setAttribute('link[rel="canonical"]', 'href', meta.url);
+    setAttribute('link[hreflang="es"]', 'href', routeUrl(route.id, 'es'));
+    setAttribute('link[hreflang="en"]', 'href', routeUrl(route.id, 'en'));
+    setAttribute('link[hreflang="x-default"]', 'href', routeUrl(route.id, 'es'));
+    setAttribute('meta[property="og:title"]', 'content', meta.title);
+    setAttribute('meta[property="og:description"]', 'content', meta.description);
+    setAttribute('meta[property="og:url"]', 'content', meta.url);
+    setAttribute('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
+  }, [route.id, route.lang, t]);
 
-  const value = useMemo(() => ({ routeId: route.id, navigate }), [route.id, navigate]);
+  const value = useMemo(() => ({ routeId: route.id, lang: route.lang, navigate }), [route.id, route.lang, navigate]);
 
   return <RouterContext.Provider value={value}>{children(route.Page)}</RouterContext.Provider>;
 }

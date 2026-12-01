@@ -1,36 +1,36 @@
 import i18n from '../i18n';
+import type { Language } from '../i18n';
 import type { RouteId } from 'router/routes';
-import { OG_IMAGES, routeMeta } from './meta';
+import { ogImage, routeMeta, routeUrl } from './meta';
 import { BRAND, buildSchema } from './schema';
 
 const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\u003c');
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-export const buildHead = (routeId: RouteId) => {
-  const t = i18n.getFixedT('es');
-  const meta = routeMeta(routeId, t);
-  const image = OG_IMAGES[routeId];
+const LOCALES: Record<Language, string> = { es: 'es_ES', en: 'en_GB' };
+
+export const buildHead = (routeId: RouteId, lang: Language) => {
+  const t = i18n.getFixedT(lang);
+  const meta = routeMeta(routeId, lang, t);
+  const image = ogImage(routeId, lang);
   const imageAlt = t(`seo.${routeId}.imageAlt`);
-  const schema = buildSchema(routeId, t);
+  const schema = buildSchema(routeId, lang, t);
+  const other: Language = lang === 'es' ? 'en' : 'es';
 
   const tags = [
     `<title>${escape(meta.title)}</title>`,
     `<meta name="description" content="${escape(meta.description)}" />`,
     `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow'}" />`,
     `<link rel="canonical" href="${meta.url}" />`,
-    ...(meta.noindex
-      ? []
-      : [
-          `<link rel="alternate" hreflang="es" href="${meta.url}" />`,
-          `<link rel="alternate" hreflang="en" href="${meta.url}?lang=en" />`,
-          `<link rel="alternate" hreflang="x-default" href="${meta.url}" />`,
-        ]),
+    `<link rel="alternate" hreflang="es" href="${routeUrl(routeId, 'es')}" />`,
+    `<link rel="alternate" hreflang="en" href="${routeUrl(routeId, 'en')}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${routeUrl(routeId, 'es')}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escape(BRAND)}" />`,
-    `<meta property="og:locale" content="es_ES" />`,
-    `<meta property="og:locale:alternate" content="en_GB" />`,
+    `<meta property="og:locale" content="${LOCALES[lang]}" />`,
+    `<meta property="og:locale:alternate" content="${LOCALES[other]}" />`,
     `<meta property="og:title" content="${escape(meta.title)}" />`,
     `<meta property="og:description" content="${escape(meta.description)}" />`,
     `<meta property="og:url" content="${meta.url}" />`,
