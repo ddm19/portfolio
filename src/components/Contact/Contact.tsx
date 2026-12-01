@@ -3,7 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
 import { sendContact } from 'services/contact';
@@ -76,7 +76,13 @@ export default function Contact({ defaultInterest = 'automation' }: ContactProps
           <ButtonLink href={`mailto:${CONTACT.email}`} variant="secondary" block>
             <FontAwesomeIcon icon={faEnvelope} /> {t('contact.direct.email')}
           </ButtonLink>
+          <ButtonLink href={`tel:${CONTACT.phone}`} variant="secondary" block>
+            <FontAwesomeIcon icon={faPhone} /> {CONTACT.phoneDisplay}
+          </ButtonLink>
           <p className={styles.directEmail}>{CONTACT.email}</p>
+          <p className={styles.directLocation}>
+            <FontAwesomeIcon icon={faLocationDot} /> {t('contact.location')}
+          </p>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -122,7 +128,7 @@ export default function Contact({ defaultInterest = 'automation' }: ContactProps
                 rows={5}
                 value={form.message}
                 onChange={onChange}
-                placeholder={t('contact.form.messagePlaceholder')}
+                placeholder={t(defaultInterest === 'automation' ? 'contact.form.messagePlaceholder' : 'contact.form.messagePlaceholderWeb')}
                 aria-invalid={!!errors.message}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 required

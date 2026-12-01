@@ -44,7 +44,25 @@
       }
     },
     "whatsappMessage": "Hi Dani, I found you through your website. I'd like to automate this task: ",
-    "visualLabel": "Example: a new lead is logged and answered automatically"
+    "visualLabel": "Example: a new lead is logged and answered automatically",
+    "intro": {
+      "title": "What AI process automation is",
+      "text": "Automating processes with AI means connecting the tools you already use (email, WhatsApp, spreadsheets or your CRM) so repetitive and admin tasks happen on their own. I do it for small businesses and freelancers in Alicante, across Spain and abroad as an n8n consultant, from {{prices.express}} and with a fixed quote before we start.",
+      "facts": {
+        "who": {
+          "label": "For",
+          "value": "Small businesses and freelancers"
+        },
+        "where": {
+          "label": "Where",
+          "value": "Alicante and remote"
+        },
+        "price": {
+          "label": "Price",
+          "value": "From {{prices.express}}"
+        }
+      }
+    }
   },
   "problems": {
     "eyebrow": "Sound familiar?",
@@ -330,7 +348,7 @@
         "label": "agreed before we start"
       }
     },
-    "location": "Alicante, Spain · working remotely across Spain and with international clients (Europe and Latin America)",
+    "location": "San Vicente del Raspeig (Alicante, Spain) · working remotely across Spain and with international clients (Europe and Latin America)",
     "cta": "Message me"
   },
   "faq": {
@@ -346,21 +364,33 @@
       "web": "Questions about web development"
     },
     "automation": {
-      "tech": {
-        "question": "Do I need to be technical?",
-        "answer": "No. You tell me how you work today and I suggest what to automate. I hand it over working, with a video that explains how to use it."
+      "price": {
+        "question": "How much does it cost to automate a process?",
+        "answer": "A simple automation between two tools starts at {{prices.express}}, and automated lead capture or invoice data extraction at {{prices.leads}}. Projects with several processes are quoted after a free call. Always with a fixed quote before we start."
+      },
+      "time": {
+        "question": "How long does it take?",
+        "answer": "Express automation is delivered in 3 business days, and lead capture or invoice automation in 5. For custom projects, the deadline is set in writing in the proposal."
       },
       "tools": {
         "question": "Which tools do you use?",
         "answer": "n8n and Make for the automations, connected to what you already use: Gmail or Outlook, Google Sheets or Excel, CRMs like HubSpot or Pipedrive, website forms and more. AI takes care of reading documents and drafting replies."
       },
-      "costs": {
-        "question": "Are there extra monthly costs?",
-        "answer": "It depends on the tools. Many automations fit in free plans; if a server, a licence or a paid AI model is needed, I give you the exact cost in the proposal, before we start."
-      },
       "data": {
         "question": "What happens to my data?",
         "answer": "I build the automations in your own accounts: the data and access are yours, and you can revoke my access whenever you want."
+      },
+      "needs": {
+        "question": "What do I need to have?",
+        "answer": "Accounts for the tools you already use (for example, your email, spreadsheets or CRM) and 30 minutes to tell me how you work today. If a tool is missing, I tell you which one and what it costs before we start."
+      },
+      "tech": {
+        "question": "Do I need to be technical?",
+        "answer": "No. You tell me how you work today and I suggest what to automate. I hand it over working, with a video that explains how to use it."
+      },
+      "costs": {
+        "question": "Are there extra monthly costs?",
+        "answer": "It depends on the tools. Many automations fit in free plans; if a server, a licence or a paid AI model is needed, I give you the exact cost in the proposal, before we start."
       },
       "support": {
         "question": "What if something stops working?",
@@ -373,12 +403,24 @@
     },
     "web": {
       "price": {
-        "question": "How much does a website cost?",
+        "question": "How much does a website or online shop cost?",
         "answer": "It depends on what you need: a landing page starts at {{prices.landing}}, a business website at {{prices.corporate}} and an online shop at {{prices.shop}}. Custom apps are quoted after a free call. Always with a fixed quote before we start."
       },
       "time": {
         "question": "How long does it take?",
         "answer": "A landing page takes about 1 week and a business website 2–3 weeks. Online shops and apps depend on the scope: I give you the deadline in writing in the proposal."
+      },
+      "tools": {
+        "question": "Which technology do you use?",
+        "answer": "I build with React and TypeScript, with Supabase when the website or app needs a database and users, and Stripe for payments. I choose the technology for each project and explain why."
+      },
+      "data": {
+        "question": "What happens to my data?",
+        "answer": "Leads from the form go to your email or CRM, and the domain and the website's content are yours."
+      },
+      "needs": {
+        "question": "What do I need to have?",
+        "answer": "To know what you want to achieve (win customers, sell or digitise a process), your texts and images or ideas for them, and a domain. If you don't have one yet, we cover it in the first call."
       },
       "automations": {
         "question": "Can I connect the website to my automations?",
@@ -400,7 +442,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Tell me which task you want off your plate",
+    "title": "Tell me what you need",
     "subtitle": "I'll reply within one business day with a first idea and, if it fits, a fixed quote.",
     "direct": {
       "title": "Prefer to talk?",
@@ -420,7 +462,7 @@
         "app": "Custom app or tool",
         "other": "Something else"
       },
-      "message": "Which task would you like to stop doing by hand?",
+      "message": "Tell me about your case",
       "messagePlaceholder": "For example: we copy every invoice that arrives by email into Excel by hand…",
       "send": "Send message",
       "sending": "Sending…",
@@ -429,18 +471,20 @@
         "email": "Please check your email.",
         "message": "Tell me a bit more (at least 10 characters).",
         "send": "It couldn't be sent. Message me on WhatsApp or by email and we'll sort it out."
-      }
+      },
+      "messagePlaceholderWeb": "For example: I need a website for my clinic with an appointment form…"
     },
     "sent": {
       "title": "Message sent!",
       "message": "Thanks. I'll reply within one business day.",
       "again": "Send another message"
     },
-    "whatsappDefault": "Hi Dani, I found you through your website. I'd like to automate this task: "
+    "whatsappDefault": "Hi Dani, I found you through your website. I'd like to automate this task: ",
+    "location": "San Vicente del Raspeig (Alicante, Spain)"
   },
   "footer": {
     "tagline": "AI automation, websites and apps for small businesses.",
-    "location": "Alicante, Spain · working remotely across Spain and with international clients (Europe and Latin America)",
+    "location": "San Vicente del Raspeig (Alicante, Spain) · working remotely across Spain and with international clients (Europe and Latin America)",
     "sections": "Sections",
     "sectionsLabel": "Site sections",
     "contact": "Contact"
@@ -506,6 +550,24 @@
       "order": "New order received",
       "orders": "Orders",
       "new": "New"
+    },
+    "intro": {
+      "title": "Custom web development in Alicante",
+      "text": "I design and build custom websites, online shops and web apps for small businesses and freelancers in San Vicente del Raspeig, Alicante, across Spain and abroad. Every project has a clear goal: win customers, sell online or digitise a process. A landing page starts at {{prices.landing}}, with a fixed quote before we start.",
+      "facts": {
+        "who": {
+          "label": "For",
+          "value": "Small businesses and freelancers"
+        },
+        "where": {
+          "label": "Where",
+          "value": "San Vicente del Raspeig and remote"
+        },
+        "price": {
+          "label": "Price",
+          "value": "From {{prices.landing}}"
+        }
+      }
     }
   },
   "homeHero": {
@@ -562,13 +624,13 @@
   },
   "seo": {
     "home": {
-      "title": "AI automation and web development in Alicante | TheDM",
-      "description": "AI automation and custom web development for small businesses in Alicante, across Spain and abroad. Fixed quote before we start and direct contact.",
+      "title": "AI automation & web development | TheDM · Dani Domenech",
+      "description": "AI automation and custom web development for small businesses in Alicante, across Spain and abroad. From €190, with a fixed quote and direct contact.",
       "imageAlt": "TheDM · Dani Domenech: AI automation and web development in Alicante",
       "breadcrumb": "Home"
     },
     "automation": {
-      "title": "AI process automation in Alicante, Spain | TheDM",
+      "title": "AI process automation in Spain | TheDM · Dani Domenech",
       "description": "I automate repetitive processes with AI and n8n: WhatsApp, invoices, CRM and email. For small businesses in Spain and abroad. From €190.",
       "imageAlt": "Diagram of an AI automation: form, AI, CRM and WhatsApp alert",
       "breadcrumb": "Automation",
@@ -576,7 +638,7 @@
       "serviceType": "Business process automation"
     },
     "web": {
-      "title": "Web development in Alicante: sites, shops, apps | TheDM",
+      "title": "Web development in Alicante | TheDM · Dani Domenech",
       "description": "Custom web development in Alicante: landing pages, business websites, online shops and apps. From €490, with a fixed quote.",
       "imageAlt": "Example of a custom online shop and order dashboard",
       "breadcrumb": "Web development",
@@ -584,13 +646,57 @@
       "serviceType": "Web development"
     },
     "conditions": {
-      "title": "Pricing terms | TheDM",
+      "title": "Pricing terms | TheDM · Dani Domenech",
       "description": "Pricing terms of TheDM · Dani Domenech: starting prices, VAT and third-party tools.",
       "imageAlt": "TheDM · Dani Domenech",
       "breadcrumb": "Terms"
     },
     "person": {
       "jobTitle": "Full-stack developer and AI automation specialist"
+    }
+  },
+  "useCases": {
+    "eyebrow": "By sector",
+    "sectors": {
+      "realEstate": "Real estate",
+      "clinics": "Clinics",
+      "offices": "Law and accounting firms",
+      "shops": "Retail",
+      "hospitality": "Hospitality"
+    },
+    "automation": {
+      "title": "What can be automated in your sector",
+      "subtitle": "Examples of tasks that stop being done by hand, depending on the type of business.",
+      "items": {
+        "realEstate": "Every enquiry from a property portal or your website lands in your CRM and gets a reply in the buyer's language, even at weekends.",
+        "clinics": "Appointment requests from your website or email arrive organised and the patient gets a reply straight away.",
+        "offices": "Invoices and documents clients send by email are read with AI and their data goes into your spreadsheet, ready to check.",
+        "shops": "A daily summary of new orders, enquiries and reviews so nothing gets lost between email, website and Google.",
+        "hospitality": "Bookings and questions from your website or WhatsApp Business are answered with AI and logged in a spreadsheet."
+      }
+    },
+    "web": {
+      "title": "What website your sector needs",
+      "subtitle": "Examples of what is usually built, depending on the type of business.",
+      "items": {
+        "realEstate": "A website with your properties and forms that send every lead straight to your CRM.",
+        "clinics": "A clear website with your services, directions and an appointment form that reaches your email.",
+        "offices": "A business website that explains your services and an internal tool to manage documents with permissions.",
+        "shops": "An online shop with secure payments and a dashboard to manage products and orders.",
+        "hospitality": "A fast mobile website with your menu, location and a booking form."
+      }
+    }
+  },
+  "crossLink": {
+    "web": {
+      "title": "Do you also need a website, an online shop or an app?",
+      "text": "I build custom websites and apps, ready to plug into your automations.",
+      "cta": "See custom web development"
+    },
+    "automation": {
+      "title": "Want your website to work on its own?",
+      "text": "I automate lead replies, invoices and alerts with AI so you don't have to do them by hand.",
+      "cta": "See AI automation"
     }
   }
 }

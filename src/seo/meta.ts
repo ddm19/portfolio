@@ -4,10 +4,10 @@ import type { RouteId } from 'router/routes';
 
 export const SITE_URL = 'https://www.thedm.es';
 export const OG_IMAGES: Record<RouteId, string> = {
-  home: `${SITE_URL}/og-image.png`,
-  automation: `${SITE_URL}/og-image.png`,
-  web: `${SITE_URL}/og-image.png`,
-  conditions: `${SITE_URL}/og-image.png`,
+  home: `${SITE_URL}/og-home.png`,
+  automation: `${SITE_URL}/og-automatizaciones.png`,
+  web: `${SITE_URL}/og-desarrollo-web.png`,
+  conditions: `${SITE_URL}/og-home.png`,
 };
 
 export const NOINDEX: RouteId[] = ['conditions'];

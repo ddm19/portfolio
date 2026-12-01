@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { FAQ_KEYS } from 'config/faq';
 import type { FaqVariant } from 'config/faq';
-import { webPrices } from 'config/site';
+import { planPrices } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
 import Section from 'components/ui/Section';
 import ButtonLink from 'components/ui/ButtonLink';
@@ -17,7 +17,7 @@ interface FaqProps {
 
 export default function Faq({ variant }: FaqProps) {
   const { t, i18n } = useTranslation();
-  const prices = webPrices(i18n.language);
+  const prices = planPrices(i18n.language);
 
   return (
     <Section

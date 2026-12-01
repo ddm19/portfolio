@@ -44,7 +44,25 @@
       }
     },
     "whatsappMessage": "Hola Dani, vengo de tu web. Me gustaría automatizar esta tarea: ",
-    "visualLabel": "Ejemplo: un contacto nuevo se registra y se responde solo"
+    "visualLabel": "Ejemplo: un contacto nuevo se registra y se responde solo",
+    "intro": {
+      "title": "Qué es la automatización de procesos con IA",
+      "text": "Automatizar procesos con IA es conectar las herramientas que ya usas (email, WhatsApp, hojas de cálculo o tu CRM) para que las tareas repetitivas y administrativas se hagan solas. Lo hago para pymes y autónomos de Alicante y de toda España como consultor de n8n, desde {{prices.express}} y con presupuesto cerrado antes de empezar.",
+      "facts": {
+        "who": {
+          "label": "Para quién",
+          "value": "Pymes y autónomos"
+        },
+        "where": {
+          "label": "Dónde",
+          "value": "Alicante y en remoto"
+        },
+        "price": {
+          "label": "Precio",
+          "value": "Desde {{prices.express}}"
+        }
+      }
+    }
   },
   "problems": {
     "eyebrow": "¿Te suena?",
@@ -330,7 +348,7 @@
         "label": "antes de empezar"
       }
     },
-    "location": "Alicante · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
+    "location": "San Vicente del Raspeig (Alicante) · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
     "cta": "Escríbeme"
   },
   "faq": {
@@ -346,21 +364,33 @@
       "web": "Preguntas sobre desarrollo web"
     },
     "automation": {
-      "tech": {
-        "question": "¿Necesito saber de tecnología?",
-        "answer": "No. Me cuentas cómo trabajáis hoy y te propongo qué automatizar. Te lo entrego funcionando, con un vídeo que explica cómo usarlo."
+      "price": {
+        "question": "¿Cuánto cuesta automatizar un proceso?",
+        "answer": "Una automatización sencilla entre dos herramientas parte de {{prices.express}}, y la captación automática o la extracción de datos de facturas, de {{prices.leads}}. Los proyectos con varios procesos se presupuestan tras una llamada gratuita. Siempre con presupuesto cerrado antes de empezar."
+      },
+      "time": {
+        "question": "¿Cuánto se tarda?",
+        "answer": "La automatización exprés se entrega en 3 días laborables, y la captación automática o la de facturas, en 5. En los proyectos a medida, el plazo va por escrito en la propuesta."
       },
       "tools": {
         "question": "¿Qué herramientas usas?",
         "answer": "n8n y Make para las automatizaciones, conectados con lo que ya usas: Gmail u Outlook, Google Sheets o Excel, CRMs como HubSpot o Pipedrive, formularios web y más. La IA se encarga de leer documentos y redactar respuestas."
       },
-      "costs": {
-        "question": "¿Hay costes mensuales aparte?",
-        "answer": "Depende de las herramientas. Muchas automatizaciones caben en planes gratuitos; si hace falta un servidor, una licencia o un modelo de IA de pago, te digo el coste exacto en la propuesta, antes de empezar."
-      },
       "data": {
         "question": "¿Qué pasa con mis datos?",
         "answer": "Monto las automatizaciones en tus propias cuentas: los datos y los accesos son tuyos y puedes retirarme el acceso cuando quieras."
+      },
+      "needs": {
+        "question": "¿Qué necesito tener?",
+        "answer": "Las cuentas de las herramientas que ya usas (por ejemplo, tu email, tus hojas de cálculo o tu CRM) y 30 minutos para contarme cómo trabajáis hoy. Si falta alguna herramienta, te digo cuál y cuánto cuesta antes de empezar."
+      },
+      "tech": {
+        "question": "¿Necesito saber de tecnología?",
+        "answer": "No. Me cuentas cómo trabajáis hoy y te propongo qué automatizar. Te lo entrego funcionando, con un vídeo que explica cómo usarlo."
+      },
+      "costs": {
+        "question": "¿Hay costes mensuales aparte?",
+        "answer": "Depende de las herramientas. Muchas automatizaciones caben en planes gratuitos; si hace falta un servidor, una licencia o un modelo de IA de pago, te digo el coste exacto en la propuesta, antes de empezar."
       },
       "support": {
         "question": "¿Y si algo deja de funcionar?",
@@ -373,12 +403,24 @@
     },
     "web": {
       "price": {
-        "question": "¿Cuánto cuesta una web?",
+        "question": "¿Cuánto cuesta una web o una tienda online?",
         "answer": "Depende de lo que necesites: la landing page parte de {{prices.landing}}, la web corporativa de {{prices.corporate}} y la tienda online de {{prices.shop}}. Las apps a medida se presupuestan tras una llamada gratuita. Siempre con presupuesto cerrado antes de empezar."
       },
       "time": {
         "question": "¿Cuánto se tarda?",
         "answer": "Una landing page, alrededor de 1 semana, y una web corporativa, 2–3 semanas. Las tiendas online y las apps dependen del alcance: te doy el plazo por escrito en la propuesta."
+      },
+      "tools": {
+        "question": "¿Con qué tecnología trabajas?",
+        "answer": "Desarrollo con React y TypeScript, con Supabase cuando la web o la app necesita base de datos y usuarios, y con Stripe para los pagos. Elijo la tecnología según el proyecto y te explico por qué."
+      },
+      "data": {
+        "question": "¿Qué pasa con mis datos?",
+        "answer": "Los contactos que llegan por el formulario van a tu email o a tu CRM, y el dominio y los contenidos de la web son tuyos."
+      },
+      "needs": {
+        "question": "¿Qué necesito tener?",
+        "answer": "Saber qué quieres conseguir (captar clientes, vender o digitalizar un proceso), tus textos e imágenes o las ideas para ellos, y un dominio. Si aún no lo tienes, lo vemos en la primera llamada."
       },
       "automations": {
         "question": "¿Puedo conectar la web con mis automatizaciones?",
@@ -400,7 +442,7 @@
   },
   "contact": {
     "eyebrow": "Contacto",
-    "title": "Cuéntame qué tarea quieres quitarte de encima",
+    "title": "Cuéntame qué necesitas",
     "subtitle": "Te respondo en menos de 24 horas laborables con una primera idea y, si encaja, un presupuesto cerrado.",
     "direct": {
       "title": "¿Prefieres hablar?",
@@ -420,7 +462,7 @@
         "app": "App o herramienta a medida",
         "other": "Otra cosa"
       },
-      "message": "¿Qué tarea te gustaría dejar de hacer a mano?",
+      "message": "Cuéntame tu caso",
       "messagePlaceholder": "Por ejemplo: cada factura que llega por email la copiamos a mano en un Excel…",
       "send": "Enviar mensaje",
       "sending": "Enviando…",
@@ -429,18 +471,20 @@
         "email": "Revisa el email.",
         "message": "Cuéntame un poco más (mínimo 10 caracteres).",
         "send": "No se ha podido enviar. Escríbeme por WhatsApp o al email y lo vemos."
-      }
+      },
+      "messagePlaceholderWeb": "Por ejemplo: necesito una web para mi clínica con un formulario de citas…"
     },
     "sent": {
       "title": "¡Mensaje enviado!",
       "message": "Gracias. Te respondo en menos de 24 horas laborables.",
       "again": "Enviar otro mensaje"
     },
-    "whatsappDefault": "Hola Dani, vengo de tu web. Me gustaría automatizar esta tarea: "
+    "whatsappDefault": "Hola Dani, vengo de tu web. Me gustaría automatizar esta tarea: ",
+    "location": "San Vicente del Raspeig (Alicante)"
   },
   "footer": {
     "tagline": "Automatizaciones con IA, webs y apps para pymes.",
-    "location": "Alicante · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
+    "location": "San Vicente del Raspeig (Alicante) · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
     "sections": "Secciones",
     "sectionsLabel": "Secciones de la web",
     "contact": "Contacto"
@@ -506,6 +550,24 @@
       "order": "Nuevo pedido recibido",
       "orders": "Pedidos",
       "new": "Nuevo"
+    },
+    "intro": {
+      "title": "Desarrollo web a medida en Alicante",
+      "text": "Diseño y desarrollo webs, tiendas online y aplicaciones web a medida para pymes y autónomos de San Vicente del Raspeig, Alicante y toda España. Cada proyecto tiene un objetivo concreto: captar clientes, vender online o digitalizar un proceso. Desde {{prices.landing}} una landing page, con presupuesto cerrado antes de empezar.",
+      "facts": {
+        "who": {
+          "label": "Para quién",
+          "value": "Pymes y autónomos"
+        },
+        "where": {
+          "label": "Dónde",
+          "value": "San Vicente del Raspeig y en remoto"
+        },
+        "price": {
+          "label": "Precio",
+          "value": "Desde {{prices.landing}}"
+        }
+      }
     }
   },
   "homeHero": {
@@ -562,13 +624,13 @@
   },
   "seo": {
     "home": {
-      "title": "Automatización con IA y desarrollo web en Alicante | TheDM",
-      "description": "Automatizaciones con IA y desarrollo web a medida para pymes en Alicante y toda España. Presupuesto cerrado antes de empezar y trato directo.",
+      "title": "Automatización IA y web en Alicante | TheDM · Dani Domenech",
+      "description": "Automatizaciones con IA y desarrollo web a medida para pymes en Alicante y toda España. Desde 190 €, con presupuesto cerrado y trato directo.",
       "imageAlt": "TheDM · Dani Domenech: automatizaciones con IA y desarrollo web en Alicante",
       "breadcrumb": "Inicio"
     },
     "automation": {
-      "title": "Automatización de procesos con IA en Alicante | TheDM",
+      "title": "Automatización de procesos con IA | TheDM · Dani Domenech",
       "description": "Automatizo procesos repetitivos con IA y n8n: WhatsApp, facturas, CRM y email. Para pymes de Alicante y toda España. Desde 190 €.",
       "imageAlt": "Diagrama de una automatización con IA: formulario, IA, CRM y aviso por WhatsApp",
       "breadcrumb": "Automatizaciones",
@@ -576,7 +638,7 @@
       "serviceType": "Automatización de procesos empresariales"
     },
     "web": {
-      "title": "Desarrollo web en Alicante: webs, tiendas y apps | TheDM",
+      "title": "Desarrollo web en Alicante | TheDM · Dani Domenech",
       "description": "Desarrollo web a medida en Alicante: landing pages, webs corporativas, tiendas online y apps. Desde 490 €, con presupuesto cerrado.",
       "imageAlt": "Ejemplo de tienda online y panel de pedidos desarrollados a medida",
       "breadcrumb": "Desarrollo web",
@@ -584,13 +646,57 @@
       "serviceType": "Desarrollo web"
     },
     "conditions": {
-      "title": "Condiciones de los precios | TheDM",
+      "title": "Condiciones de precios | TheDM · Dani Domenech",
       "description": "Condiciones de los precios de TheDM · Dani Domenech: precios de partida, IVA y herramientas de terceros.",
       "imageAlt": "TheDM · Dani Domenech",
       "breadcrumb": "Condiciones"
     },
     "person": {
       "jobTitle": "Desarrollador full-stack y especialista en automatizaciones con IA"
+    }
+  },
+  "useCases": {
+    "eyebrow": "Por sector",
+    "sectors": {
+      "realEstate": "Inmobiliarias",
+      "clinics": "Clínicas",
+      "offices": "Despachos y gestorías",
+      "shops": "Comercios",
+      "hospitality": "Hostelería"
+    },
+    "automation": {
+      "title": "Qué se puede automatizar en tu sector",
+      "subtitle": "Ejemplos de tareas que dejan de hacerse a mano según el tipo de negocio.",
+      "items": {
+        "realEstate": "Cada consulta de un portal o de tu web queda en tu CRM y recibe respuesta en el idioma del comprador, también en fin de semana.",
+        "clinics": "Las solicitudes de cita que llegan por la web o el email quedan ordenadas y el paciente recibe una respuesta al momento.",
+        "offices": "Las facturas y documentos que mandan los clientes por email se leen con IA y sus datos pasan a tu hoja, listos para revisar.",
+        "shops": "Un resumen diario con pedidos, consultas y reseñas nuevas para no perder nada entre el email, la web y Google.",
+        "hospitality": "Las reservas y preguntas que llegan por la web o por WhatsApp Business se responden con IA y quedan apuntadas en una hoja."
+      }
+    },
+    "web": {
+      "title": "Qué web necesita tu sector",
+      "subtitle": "Ejemplos de lo que se suele desarrollar según el tipo de negocio.",
+      "items": {
+        "realEstate": "Una web con tus inmuebles y formularios que envían cada contacto directamente a tu CRM.",
+        "clinics": "Una web clara con tus servicios, cómo llegar y un formulario de cita que llega a tu email.",
+        "offices": "Una web corporativa que explica tus servicios y una herramienta interna para gestionar documentos con permisos.",
+        "shops": "Una tienda online con pagos seguros y un panel para gestionar productos y pedidos.",
+        "hospitality": "Una web rápida en el móvil con la carta, la ubicación y un formulario de reservas."
+      }
+    }
+  },
+  "crossLink": {
+    "web": {
+      "title": "¿También necesitas una web, una tienda online o una app?",
+      "text": "Desarrollo webs y aplicaciones a medida, listas para conectarse con tus automatizaciones.",
+      "cta": "Ver desarrollo web a medida"
+    },
+    "automation": {
+      "title": "¿Quieres que tu web trabaje sola?",
+      "text": "Automatizo la respuesta a contactos, las facturas y los avisos con IA para que no tengas que hacerlo a mano.",
+      "cta": "Ver automatizaciones con IA"
     }
   }
 }

@@ -9,6 +9,7 @@ export default defineConfig(({ isSsrBuild, isPreview }) => ({
   build: {
     outDir: isSsrBuild ? "./build-ssr" : "./build",
     manifest: !isSsrBuild,
+    cssCodeSplit: false,
   },
   ssr: {
     noExternal: true,

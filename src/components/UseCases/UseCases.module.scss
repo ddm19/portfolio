@@ -1,0 +1,59 @@
+@use '@sass/mixins' as *;
+
+.grid
+{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--spacing-1);
+
+    @include tablet
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.card
+{
+    @include card;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-1-5);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+
+    &:hover
+    {
+        transform: translateY(-3px);
+        border-color: var(--color-border-strong);
+    }
+}
+
+.icon
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-brand-darkest);
+    color: var(--color-highlight);
+    font-size: var(--font-lg);
+}
+
+.sector
+{
+    font-size: var(--font-lg);
+}
+
+.text
+{
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}

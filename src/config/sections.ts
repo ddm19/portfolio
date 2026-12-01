@@ -6,6 +6,7 @@ export const SECTION_IDS = {
   plans: 'precios',
   process: 'como-trabajo',
   includes: 'incluye',
+  useCases: 'sectores',
   projects: 'proyectos',
   about: 'sobre-mi',
   faq: 'preguntas',

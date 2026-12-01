@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { setLanguage } from '../../i18n';
 import { FlagEs, FlagGb } from './Flags';
 import styles from './LanguageSwitcher.module.scss';
 
@@ -14,7 +15,7 @@ export default function LanguageSwitcher() {
   const current: Language = i18n.language.startsWith('en') ? 'en' : 'es';
 
   const changeLanguage = (language: Language) => {
-    i18n.changeLanguage(language);
+    setLanguage(language);
     const url = new URL(window.location.href);
     if (language === 'en') {
       url.searchParams.set('lang', 'en');

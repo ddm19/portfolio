@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import { AUTOMATION_PLANS, CONTACT, WEB_PLANS, webPrices } from 'config/site';
+import { AUTOMATION_PLANS, CONTACT, WEB_PLANS, planPrices } from 'config/site';
 import type { Plan } from 'config/site';
 import { FAQ_KEYS } from 'config/faq';
 import type { FaqVariant } from 'config/faq';
@@ -28,7 +28,7 @@ const organization = (t: TFunction) => ({
   logo: `${SITE_URL}/logo.webp`,
   image: OG_IMAGES.home,
   description: t('seo.home.description'),
-  telephone: CONTACT.phone,
+  telephone: CONTACT.phoneDisplay,
   email: CONTACT.email,
   address: {
     '@type': 'PostalAddress',
@@ -88,7 +88,7 @@ const offers = (plans: Plan<string>[], namespace: 'plans' | 'web', t: TFunction)
 });
 
 const faqPage = (variant: FaqVariant, t: TFunction) => {
-  const prices = webPrices('es');
+  const prices = planPrices('es');
   return {
     '@type': 'FAQPage',
     mainEntity: FAQ_KEYS[variant].map((key) => ({

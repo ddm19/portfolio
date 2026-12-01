@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
 import { navItems } from 'config/navigation';
 import { ROUTES } from 'router/routes';
@@ -16,6 +16,7 @@ export default function Footer() {
 
   const contactLinks = [
     { href: whatsappLink(t('contact.whatsappDefault')), icon: faWhatsapp, label: 'WhatsApp', external: true },
+    { href: `tel:${CONTACT.phone}`, icon: faPhone, label: CONTACT.phoneDisplay, external: false },
     { href: `mailto:${CONTACT.email}`, icon: faEnvelope, label: CONTACT.email, external: false },
     { href: CONTACT.linkedin, icon: faLinkedin, label: 'LinkedIn', external: true },
   ];

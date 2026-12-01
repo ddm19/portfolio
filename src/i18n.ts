@@ -1,7 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import commonES from './locales/es/common.json';
-import commonEN from './locales/en/common.json';
 
 export type Language = 'es' | 'en';
 
@@ -21,10 +20,7 @@ const readStored = () => {
 };
 
 export const detectLanguage = (): Language =>
-  normalize(new URLSearchParams(window.location.search).get('lang')) ??
-  normalize(readStored()) ??
-  normalize(window.navigator.language) ??
-  'es';
+  normalize(new URLSearchParams(window.location.search).get('lang')) ?? normalize(readStored()) ?? 'es';
 
 export const storeLanguage = (lng: Language) => {
   try {
@@ -34,14 +30,13 @@ export const storeLanguage = (lng: Language) => {
   }
 };
 
-export const initI18n = (lng: Language) => {
+export const initI18n = () => {
   if (!i18n.isInitialized) {
     i18n.use(initReactI18next).init({
       resources: {
         es: { common: commonES },
-        en: { common: commonEN },
       },
-      lng,
+      lng: 'es',
       fallbackLng: 'es',
       supportedLngs: ['es', 'en'],
       ns: ['common'],
@@ -49,10 +44,16 @@ export const initI18n = (lng: Language) => {
       interpolation: { escapeValue: false },
       initAsync: false,
     });
-  } else if (i18n.language !== lng) {
-    i18n.changeLanguage(lng);
   }
   return i18n;
+};
+
+export const setLanguage = async (lng: Language) => {
+  if (lng === 'en' && !i18n.hasResourceBundle('en', 'common')) {
+    const { default: commonEN } = await import('./locales/en/common.json');
+    i18n.addResourceBundle('en', 'common', commonEN);
+  }
+  await i18n.changeLanguage(lng);
 };
 
 export const currentLanguage = (): Language => (i18n.language?.startsWith('en') ? 'en' : 'es');

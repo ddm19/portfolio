@@ -50,5 +50,9 @@ export const DEMOS: Demo[] = [
   { id: 'digest' },
 ];
 
-export const webPrices = (language: string) =>
-  Object.fromEntries(WEB_PLANS.flatMap((plan) => (plan.price === undefined ? [] : [[plan.id, formatPrice(plan.price, language)]])));
+export const planPrices = (language: string) =>
+  Object.fromEntries(
+    [...AUTOMATION_PLANS, ...WEB_PLANS].flatMap((plan) =>
+      plan.price === undefined ? [] : [[plan.id, formatPrice(plan.price, language)]],
+    ),
+  );
