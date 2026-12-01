@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faArrowDown, faCheck } from '@fortawesome/free-solid-svg-icons';
-import { AUTOMATION_PLANS } from 'config/site';
+import { AUTOMATION_PLANS, minPrice } from 'config/site';
 import { SECTION_IDS } from 'config/sections';
 import { formatPrice } from 'utils/formatPrice';
 import { whatsappLink } from 'utils/whatsappLink';
@@ -12,7 +12,7 @@ import HeroFlow from './HeroFlow';
 import styles from './Hero.module.scss';
 
 const TRUST_ITEMS = ['price', 'call', 'delivery'] as const;
-const MIN_PRICE = Math.min(...AUTOMATION_PLANS.filter((plan) => !plan.perDay).map((plan) => plan.price));
+const MIN_PRICE = minPrice(AUTOMATION_PLANS);
 
 export default function Hero() {
   const { t, i18n } = useTranslation();

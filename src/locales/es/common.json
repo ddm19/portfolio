@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TheDM | Automatizaciones con IA para pymes · Webs y apps · Alicante",
-    "description": "Automatizo las tareas repetitivas de tu negocio con n8n e IA: contactos respondidos al momento, facturas pasadas a tu hoja y resúmenes diarios. Desde 190 €, precio cerrado. También webs, tiendas y apps a medida desde Alicante."
+    "description": "Automatizaciones con IA y desarrollo web a medida para pymes: contactos respondidos al momento, facturas pasadas a tu hoja, webs, tiendas online y apps. Desde 190 €, con presupuesto cerrado antes de empezar. Desde Alicante."
   },
   "header": {
     "navLabel": "Navegación principal",
@@ -11,23 +11,26 @@
     "cta": "Hablemos",
     "nav": {
       "demos": "Demos",
-      "plans": "Precios",
-      "web": "Webs y apps",
+      "plans": "Automatización",
+      "web": "Desarrollo web",
       "projects": "Proyectos",
       "about": "Sobre mí",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "services": "Servicios",
+      "process": "Cómo trabajo",
+      "faq": "Preguntas frecuentes"
     },
     "ctaLabel": "Hablemos por WhatsApp"
   },
   "hero": {
-    "eyebrow": "Automatizaciones con IA para pymes · Alicante",
+    "eyebrow": "Automatizaciones con IA y desarrollo web · Alicante",
     "titleStart": "Automatizo las tareas que te roban horas",
     "titleHighlight": "cada semana.",
-    "subtitle": "Conecto tu web, email, hojas de cálculo y CRM con n8n e IA: los contactos se responden solos, los datos de las facturas se pasan solos y tú recibes solo lo importante.",
+    "subtitle": "Conecto tu web, email, hojas de cálculo y CRM con n8n e IA: los contactos se responden solos, los datos de las facturas se pasan solos y tú recibes solo lo importante. Y desarrollo webs, tiendas online y apps a medida, listas para conectarse a todo esto.",
     "ctaPrimary": "Cuéntame qué tarea repites",
     "ctaSecondary": "Ver precios",
     "trust": {
-      "price": "Desde {{price}}, con precio cerrado",
+      "price": "Desde {{price}}, con presupuesto cerrado",
       "call": "Primera llamada de 30 min gratis",
       "delivery": "Entrega en días, no meses"
     },
@@ -112,16 +115,16 @@
   },
   "pricing": {
     "from": "desde",
-    "perDay": "/día",
-    "note": "Precios sin IVA. Las herramientas de terceros (licencias, servidor o IA) se pagan aparte y te las detallo antes de empezar.",
-    "whatsappMessage": "Hola Dani, me interesa «{{plan}}». ¿Hablamos?"
+    "whatsappMessage": "Hola Dani, me interesa «{{plan}}». ¿Hablamos?",
+    "quote": "Presupuesto tras una llamada gratuita",
+    "cta": "Pedir presupuesto",
+    "maintenanceCta": "Consultar"
   },
   "plans": {
-    "eyebrow": "Planes de automatización",
-    "title": "Precio cerrado y entrega rápida",
-    "subtitle": "Sabes lo que pagas y lo que recibes antes de empezar. Si tu caso no encaja, lo presupuesto a medida.",
+    "eyebrow": "Automatización · Precios",
+    "title": "Planes de automatización con IA",
+    "subtitle": "Precios de partida para los casos más habituales. Tras una llamada gratuita te envío el presupuesto cerrado por escrito, antes de empezar.",
     "featured": "Recomendado para empezar",
-    "cta": "Quiero este plan",
     "items": {
       "express": {
         "name": "Automatización exprés",
@@ -164,14 +167,15 @@
         "features": [
           "Diagnóstico gratuito de 30 minutos",
           "Integraciones por API con tu software",
-          "Propuesta con precio cerrado",
+          "Propuesta con presupuesto cerrado",
           "Mantenimiento opcional"
         ]
       }
     },
     "maintenance": {
-      "title": "Mantenimiento: {{price}}/mes por automatización",
-      "description": "Vigilo que todo funcione, arreglo fallos y hago pequeños cambios (hasta 1 hora al mes). Sin permanencia."
+      "title": "Mantenimiento mensual de tus automatizaciones",
+      "description": "Vigilo que todo funcione, arreglo fallos y hago pequeños cambios (hasta 1 hora al mes). Sin permanencia.",
+      "message": "Hola Dani, me interesa el mantenimiento de una automatización. ¿Me cuentas?"
     }
   },
   "process": {
@@ -201,11 +205,14 @@
     }
   },
   "web": {
-    "eyebrow": "Webs y apps",
-    "title": "También desarrollo webs, tiendas y apps",
-    "subtitle": "Hechas a medida y preparadas para conectarse con tus automatizaciones desde el primer día.",
-    "cta": "Me interesa",
-    "maintenance": "Mantenimiento web: {{price}}/mes",
+    "eyebrow": "Desarrollo web · Precios",
+    "title": "Desarrollo web, tiendas online y aplicaciones a medida",
+    "subtitle": "Webs que captan clientes, tiendas que venden online y aplicaciones que digitalizan tus procesos. Hechas a medida y listas para conectarse con tus automatizaciones.",
+    "maintenance": {
+      "title": "Mantenimiento mensual de tu web",
+      "description": "Opcional, para que tu web, tienda o app siga funcionando y al día después de la entrega. Te detallo qué incluye según tu proyecto.",
+      "message": "Hola Dani, me interesa el mantenimiento de una web. ¿Me cuentas?"
+    },
     "items": {
       "landing": {
         "name": "Landing page",
@@ -235,7 +242,7 @@
           "Catálogo, carrito y pagos con Stripe",
           "Panel para gestionar productos y pedidos",
           "Avisos automáticos de pedidos",
-          "Precio cerrado según tu catálogo"
+          "Presupuesto cerrado según tu catálogo"
         ]
       },
       "app": {
@@ -245,7 +252,7 @@
           "Como el gestor documental o la app de repartos de mis proyectos",
           "Aplicación web o móvil",
           "Usuarios y permisos",
-          "Propuesta con precio cerrado"
+          "Propuesta con presupuesto cerrado"
         ]
       }
     }
@@ -289,7 +296,7 @@
     "paragraphs": [
       "Soy desarrollador full-stack en Alicante y programo desde 2019. He construido herramientas internas para empresas, como un gestor documental con chat y permisos o una app de repartos con firma digital.",
       "En los equipos en los que he trabajado me llamaban «el Cacharrero»: si dos programas no se hablan, encuentro la forma de conectarlos. Eso es lo que hago ahora para pymes, con n8n, APIs e IA.",
-      "Trabajo en remoto con toda España, en español o en inglés, y siempre hablas conmigo: sin comerciales ni intermediarios."
+      "Trabajo en remoto con toda España y con clientes de Europa y Latinoamérica, en español o en inglés, y siempre hablas conmigo: sin comerciales ni intermediarios."
     ],
     "facts": {
       "since": {
@@ -301,11 +308,11 @@
         "label": "de respuesta en días laborables"
       },
       "price": {
-        "value": "Precio cerrado",
+        "value": "Presupuesto cerrado",
         "label": "antes de empezar"
       }
     },
-    "location": "Alicante · en remoto para toda España",
+    "location": "Alicante · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
     "cta": "Escríbeme"
   },
   "faq": {
@@ -334,7 +341,7 @@
       },
       "remote": {
         "question": "¿Trabajas fuera de Alicante?",
-        "answer": "Sí. Trabajo en remoto con negocios de toda España y, en inglés, con clientes de fuera."
+        "answer": "Sí. Trabajo en remoto con negocios de toda España y con clientes internacionales de Europa y Latinoamérica, en español o en inglés."
       }
     },
     "cta": {
@@ -347,7 +354,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Cuéntame qué tarea quieres quitarte de encima",
-    "subtitle": "Te respondo en menos de 24 horas laborables con una primera idea y, si encaja, un precio cerrado.",
+    "subtitle": "Te respondo en menos de 24 horas laborables con una primera idea y, si encaja, un presupuesto cerrado.",
     "direct": {
       "title": "¿Prefieres hablar?",
       "description": "Por WhatsApp es lo más rápido. También puedes escribirme al email.",
@@ -386,7 +393,7 @@
   },
   "footer": {
     "tagline": "Automatizaciones con IA, webs y apps para pymes.",
-    "location": "Alicante · en remoto para toda España",
+    "location": "Alicante · en remoto para toda España y clientes internacionales (Europa y Latinoamérica)",
     "sections": "Secciones",
     "sectionsLabel": "Secciones de la web",
     "contact": "Contacto"
@@ -394,5 +401,42 @@
   "tools": {
     "title": "Herramientas con las que trabajo",
     "note": "Y casi cualquier otra que ya uses, si tiene API."
+  },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "Dos servicios, el mismo trato directo",
+    "subtitle": "Automatizo el trabajo repetitivo de tu negocio y desarrollo la web, la tienda o la app que necesitas. Puedes contratar uno u otro, o combinarlos.",
+    "items": {
+      "automation": {
+        "title": "Automatizaciones con IA",
+        "text": "Quita de tus manos las tareas repetitivas conectando tu web, email, hojas de cálculo y CRM con n8n e IA.",
+        "examples": [
+          "Contactos registrados y respondidos al momento, en su idioma",
+          "Facturas y PDFs que pasan solos a tu hoja de cálculo",
+          "Un resumen diario con contactos, reseñas y pendientes"
+        ],
+        "cta": "Ver planes de automatización"
+      },
+      "web": {
+        "title": "Desarrollo web y apps a medida",
+        "text": "Tu negocio en internet, rápido y hecho a medida: para captar clientes, vender online o digitalizar un proceso interno.",
+        "examples": [
+          "Landing pages y webs corporativas que captan contactos",
+          "Tiendas online con pagos seguros y gestión de pedidos",
+          "Apps y herramientas internas con usuarios y permisos"
+        ],
+        "cta": "Ver precios de desarrollo web"
+      }
+    }
+  },
+  "conditions": {
+    "link": "Condiciones",
+    "title": "Condiciones de los precios",
+    "close": "Cerrar",
+    "items": [
+      "Los precios indicados son precios de partida («desde»). El presupuesto final se cierra por escrito tras una llamada, antes de empezar.",
+      "Precios sin IVA.",
+      "Las herramientas de terceros (licencias, servidor o IA) se pagan aparte y te las detallo antes de empezar."
+    ]
   }
 }

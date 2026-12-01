@@ -5,44 +5,32 @@ export const CONTACT = {
   formEndpoint: 'https://formspree.io/f/mkgzewkd',
 };
 
-export const DAY_RATE = 180;
-
-export type PlanId = 'express' | 'leads' | 'documents' | 'custom';
-
-export interface AutomationPlan {
-  id: PlanId;
-  price: number;
-  priceFrom?: boolean;
-  perDay?: boolean;
+export interface Plan<Id extends string> {
+  id: Id;
+  price?: number;
   featured?: boolean;
 }
 
-export const AUTOMATION_PLANS: AutomationPlan[] = [
+export type PlanId = 'express' | 'leads' | 'documents' | 'custom';
+
+export const AUTOMATION_PLANS: Plan<PlanId>[] = [
   { id: 'express', price: 190 },
   { id: 'leads', price: 390, featured: true },
   { id: 'documents', price: 390 },
-  { id: 'custom', price: DAY_RATE, priceFrom: true, perDay: true },
+  { id: 'custom' },
 ];
-
-export const MAINTENANCE_PRICE = 39;
 
 export type WebPlanId = 'landing' | 'corporate' | 'shop' | 'app';
 
-export interface WebPlan {
-  id: WebPlanId;
-  price: number;
-  priceFrom?: boolean;
-  perDay?: boolean;
-}
-
-export const WEB_PLANS: WebPlan[] = [
+export const WEB_PLANS: Plan<WebPlanId>[] = [
   { id: 'landing', price: 490 },
   { id: 'corporate', price: 990 },
-  { id: 'shop', price: 1490, priceFrom: true },
-  { id: 'app', price: DAY_RATE, priceFrom: true, perDay: true },
+  { id: 'shop', price: 1490 },
+  { id: 'app' },
 ];
 
-export const WEB_MAINTENANCE_PRICE = 35;
+export const minPrice = (plans: Plan<string>[]) =>
+  Math.min(...plans.flatMap((plan) => (plan.price === undefined ? [] : [plan.price])));
 
 export type DemoId = 'leads' | 'documents' | 'digest';
 

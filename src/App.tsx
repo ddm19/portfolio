@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Header from 'components/Header/Header';
 import Hero from 'components/Hero/Hero';
+import Services from 'components/Services/Services';
 import Tools from 'components/Tools/Tools';
 import Problems from 'components/Problems/Problems';
 import Demos from 'components/Demos/Demos';
@@ -26,12 +27,13 @@ export default function App() {
         <Header />
         <main>
           <Hero />
+          <Services />
           <Tools />
           <Problems />
           <Demos />
           <Plans />
-          <Process />
           <WebServices />
+          <Process />
           <Projects />
           <About />
           <Faq />

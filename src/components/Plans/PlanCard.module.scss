@@ -73,9 +73,26 @@
 .price
 {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 var(--spacing-xs);
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 3.6rem;
+}
+
+.from
+{
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-subtle);
+}
+
+.quote
+{
+    font-size: var(--font-lg);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--color-text);
 }
 
 .amount
@@ -85,11 +102,6 @@
     line-height: 1;
 }
 
-.priceAffix
-{
-    color: var(--color-text-muted);
-    font-size: var(--font-sm);
-}
 
 .features
 {

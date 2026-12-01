@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "TheDM | AI automation for small businesses · Websites & apps · Spain",
-    "description": "I automate your business's repetitive tasks with n8n and AI: leads answered instantly, invoices moved into your spreadsheet and daily summaries. From €190, fixed price. Also custom websites, online shops and apps, from Alicante, Spain."
+    "description": "AI automation and custom web development for small businesses: leads answered instantly, invoices moved into your spreadsheet, websites, online shops and apps. From €190, with a fixed quote before we start. Based in Alicante, Spain."
   },
   "header": {
     "navLabel": "Main navigation",
@@ -11,23 +11,26 @@
     "cta": "Let's talk",
     "nav": {
       "demos": "Demos",
-      "plans": "Pricing",
-      "web": "Websites & apps",
+      "plans": "Automation",
+      "web": "Web development",
       "projects": "Projects",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact",
+      "services": "Services",
+      "process": "How I work",
+      "faq": "FAQ"
     },
     "ctaLabel": "Let's talk on WhatsApp"
   },
   "hero": {
-    "eyebrow": "AI automation for small businesses · Alicante, Spain",
+    "eyebrow": "AI automation & web development · Alicante, Spain",
     "titleStart": "I automate the tasks that eat your hours",
     "titleHighlight": "every week.",
-    "subtitle": "I connect your website, email, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoice data moves on its own, and you only hear about what matters.",
+    "subtitle": "I connect your website, email, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoice data moves on its own, and you only hear about what matters. I also build custom websites, online shops and apps, ready to plug into all of this.",
     "ctaPrimary": "Tell me what you keep repeating",
     "ctaSecondary": "See pricing",
     "trust": {
-      "price": "From {{price}}, fixed price",
+      "price": "From {{price}}, fixed quote",
       "call": "Free 30-minute first call",
       "delivery": "Delivered in days, not months"
     },
@@ -112,16 +115,16 @@
   },
   "pricing": {
     "from": "from",
-    "perDay": "/day",
-    "note": "Prices exclude VAT. Third-party tools (licences, server or AI) are paid separately and I list them before we start.",
-    "whatsappMessage": "Hi Dani, I'm interested in “{{plan}}”. Can we talk?"
+    "whatsappMessage": "Hi Dani, I'm interested in “{{plan}}”. Can we talk?",
+    "quote": "Quoted after a free call",
+    "cta": "Get a quote",
+    "maintenanceCta": "Ask about it"
   },
   "plans": {
-    "eyebrow": "Automation plans",
-    "title": "Fixed price, fast delivery",
-    "subtitle": "You know what you pay and what you get before we start. If your case doesn't fit, I'll quote it separately.",
+    "eyebrow": "Automation · Pricing",
+    "title": "AI automation plans",
+    "subtitle": "Starting prices for the most common cases. After a free call I send you a fixed quote in writing, before we start.",
     "featured": "Best place to start",
-    "cta": "I want this plan",
     "items": {
       "express": {
         "name": "Express automation",
@@ -164,14 +167,15 @@
         "features": [
           "Free 30-minute assessment",
           "API integrations with your software",
-          "Fixed-price proposal",
+          "Proposal with a fixed quote",
           "Optional maintenance"
         ]
       }
     },
     "maintenance": {
-      "title": "Maintenance: {{price}}/month per automation",
-      "description": "I make sure everything keeps running, fix failures and make small changes (up to 1 hour a month). No lock-in."
+      "title": "Monthly maintenance for your automations",
+      "description": "I make sure everything keeps running, fix failures and make small changes (up to 1 hour a month). No lock-in.",
+      "message": "Hi Dani, I'm interested in automation maintenance. Can you tell me more?"
     }
   },
   "process": {
@@ -201,11 +205,14 @@
     }
   },
   "web": {
-    "eyebrow": "Websites & apps",
-    "title": "I also build websites, online shops and apps",
-    "subtitle": "Custom-built and ready to plug into your automations from day one.",
-    "cta": "I'm interested",
-    "maintenance": "Website maintenance: {{price}}/month",
+    "eyebrow": "Web development · Pricing",
+    "title": "Web development, online shops and custom applications",
+    "subtitle": "Websites that win customers, shops that sell online and apps that digitise your processes. Tailor-made and ready to plug into your automations.",
+    "maintenance": {
+      "title": "Monthly maintenance for your website",
+      "description": "Optional, to keep your website, shop or app running and up to date after delivery. I'll tell you exactly what it includes for your project.",
+      "message": "Hi Dani, I'm interested in website maintenance. Can you tell me more?"
+    },
     "items": {
       "landing": {
         "name": "Landing page",
@@ -235,7 +242,7 @@
           "Catalogue, cart and Stripe payments",
           "Dashboard to manage products and orders",
           "Automatic order notifications",
-          "Fixed price based on your catalogue"
+          "Fixed quote based on your catalogue"
         ]
       },
       "app": {
@@ -245,7 +252,7 @@
           "Like the document manager or delivery app in my projects",
           "Web or mobile app",
           "Users and permissions",
-          "Fixed-price proposal"
+          "Proposal with a fixed quote"
         ]
       }
     }
@@ -289,7 +296,7 @@
     "paragraphs": [
       "I'm a full-stack developer based in Alicante, Spain, and I've been coding since 2019. I've built internal tools for companies, such as a document manager with chat and permissions or a delivery app with digital signatures.",
       "The teams I've worked with called me “the Tinkerer”: if two programs don't talk to each other, I find a way to connect them. That's what I now do for small businesses, with n8n, APIs and AI.",
-      "I work remotely, in Spanish or English, and you always talk to me directly: no salespeople, no middlemen."
+      "I work remotely across Spain and with clients in Europe and Latin America, in Spanish or English, and you always talk to me directly: no salespeople, no middlemen."
     ],
     "facts": {
       "since": {
@@ -301,11 +308,11 @@
         "label": "reply time on business days"
       },
       "price": {
-        "value": "Fixed price",
+        "value": "Fixed quote",
         "label": "agreed before we start"
       }
     },
-    "location": "Alicante, Spain · working remotely",
+    "location": "Alicante, Spain · working remotely across Spain and with international clients (Europe and Latin America)",
     "cta": "Message me"
   },
   "faq": {
@@ -334,7 +341,7 @@
       },
       "remote": {
         "question": "Do you work with clients outside Spain?",
-        "answer": "Yes. I work remotely with businesses across Spain and, in English, with clients abroad."
+        "answer": "Yes. I work remotely with businesses across Spain and with international clients in Europe and Latin America, in Spanish or English."
       }
     },
     "cta": {
@@ -347,7 +354,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Tell me which task you want off your plate",
-    "subtitle": "I'll reply within one business day with a first idea and, if it fits, a fixed price.",
+    "subtitle": "I'll reply within one business day with a first idea and, if it fits, a fixed quote.",
     "direct": {
       "title": "Prefer to talk?",
       "description": "WhatsApp is the fastest way. You can also email me.",
@@ -386,7 +393,7 @@
   },
   "footer": {
     "tagline": "AI automation, websites and apps for small businesses.",
-    "location": "Alicante, Spain · working remotely",
+    "location": "Alicante, Spain · working remotely across Spain and with international clients (Europe and Latin America)",
     "sections": "Sections",
     "sectionsLabel": "Site sections",
     "contact": "Contact"
@@ -394,5 +401,42 @@
   "tools": {
     "title": "Tools I work with",
     "note": "And almost anything else you already use, as long as it has an API."
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Two services, the same direct contact",
+    "subtitle": "I automate your business's repetitive work and build the website, shop or app you need. Hire one or the other, or combine them.",
+    "items": {
+      "automation": {
+        "title": "AI automation",
+        "text": "Take repetitive tasks off your plate by connecting your website, email, spreadsheets and CRM with n8n and AI.",
+        "examples": [
+          "Leads logged and answered instantly, in their language",
+          "Invoices and PDFs moved into your spreadsheet automatically",
+          "A daily summary of leads, reviews and pending tasks"
+        ],
+        "cta": "See automation plans"
+      },
+      "web": {
+        "title": "Custom web and app development",
+        "text": "Your business online, fast and tailor-made: to win customers, sell online or digitise an internal process.",
+        "examples": [
+          "Landing pages and business websites that capture leads",
+          "Online shops with secure payments and order management",
+          "Internal apps and tools with users and permissions"
+        ],
+        "cta": "See web development pricing"
+      }
+    }
+  },
+  "conditions": {
+    "link": "Terms",
+    "title": "Pricing terms",
+    "close": "Close",
+    "items": [
+      "Prices shown are starting prices (“from”). The final quote is agreed in writing after a call, before we start.",
+      "Prices exclude VAT.",
+      "Third-party tools (licences, server or AI) are paid separately and I list them before we start."
+    ]
   }
 }

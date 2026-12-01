@@ -1,33 +1,5 @@
 @use '@sass/mixins' as *;
 
-.timeline
-{
-    position: relative;
-}
-
-.track
-{
-    position: absolute;
-    top: 1.25rem;
-    left: 12.5%;
-    right: 12.5%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-highlight), var(--color-brand-strong), var(--color-brand));
-    transform-origin: left center;
-
-    @include tablet
-    {
-        top: 0.5rem;
-        bottom: 0.5rem;
-        left: 1.25rem;
-        right: auto;
-        width: 2px;
-        height: auto;
-        background: linear-gradient(180deg, var(--color-highlight), var(--color-brand-strong), var(--color-brand));
-        transform-origin: center top;
-    }
-}
-
 .steps
 {
     position: relative;
@@ -45,6 +17,7 @@
 
 .step
 {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -59,8 +32,31 @@
     }
 }
 
+.connector
+{
+    position: absolute;
+    top: calc(1.25rem - 1px);
+    left: calc(50% + 1.25rem);
+    width: calc(100% + var(--spacing-1-5) - 2.5rem);
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-highlight), var(--color-brand-strong));
+    transform-origin: left center;
+
+    @include tablet
+    {
+        top: 2.5rem;
+        bottom: calc(-1 * var(--spacing-2));
+        left: calc(1.25rem - 1px);
+        width: 2px;
+        height: auto;
+        background: linear-gradient(180deg, var(--color-highlight), var(--color-brand-strong));
+        transform-origin: center top;
+    }
+}
+
 .number
 {
+    position: relative;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -71,7 +67,7 @@
     background: var(--color-highlight);
     color: var(--color-on-highlight);
     font-weight: 800;
-    box-shadow: 0 0 0 6px var(--color-surface), 0 0 24px rgba(255, 212, 20, 0.35);
+    box-shadow: 0 0 24px rgba(255, 212, 20, 0.35);
 }
 
 .when

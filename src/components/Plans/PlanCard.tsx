@@ -7,9 +7,9 @@ import styles from './PlanCard.module.scss';
 interface PlanCardProps {
   name: string;
   description: string;
-  price: string;
-  pricePrefix?: string;
-  priceSuffix?: string;
+  price?: string;
+  fromLabel: string;
+  quoteLabel: string;
   features: string[];
   ctaLabel: string;
   ctaHref: string;
@@ -21,8 +21,8 @@ export default function PlanCard({
   name,
   description,
   price,
-  pricePrefix,
-  priceSuffix,
+  fromLabel,
+  quoteLabel,
   features,
   ctaLabel,
   ctaHref,
@@ -34,11 +34,14 @@ export default function PlanCard({
       {badge && <span className={styles.badge}>{badge}</span>}
       <h3 className={styles.name}>{name}</h3>
       <p className={styles.description}>{description}</p>
-      <p className={styles.price}>
-        {pricePrefix && <span className={styles.priceAffix}>{pricePrefix} </span>}
-        <span className={styles.amount}>{price}</span>
-        {priceSuffix && <span className={styles.priceAffix}>{priceSuffix}</span>}
-      </p>
+      {price ? (
+        <p className={styles.price}>
+          <span className={styles.from}>{fromLabel}</span>
+          <span className={styles.amount}>{price}</span>
+        </p>
+      ) : (
+        <p className={`${styles.price} ${styles.quote}`}>{quoteLabel}</p>
+      )}
       <ul className={styles.features}>
         {features.map((feature) => (
           <li key={feature}>

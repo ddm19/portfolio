@@ -3,8 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { CONTACT } from 'config/site';
-import { NAV_ITEMS, SECTION_IDS } from 'config/sections';
+import { FOOTER_ITEMS, SECTION_IDS } from 'config/sections';
 import { whatsappLink } from 'utils/whatsappLink';
+import Conditions from './Conditions';
 import styles from './Footer.module.scss';
 
 export default function Footer() {
@@ -34,15 +35,12 @@ export default function Footer() {
 
         <nav aria-label={t('footer.sectionsLabel')}>
           <p className={styles.heading}>{t('footer.sections')}</p>
-          <ul className={styles.links}>
-            {NAV_ITEMS.map((item) => (
+          <ul className={`${styles.links} ${styles.columns}`}>
+            {FOOTER_ITEMS.map((item) => (
               <li key={item}>
                 <a href={`#${SECTION_IDS[item]}`}>{t(`header.nav.${item}`)}</a>
               </li>
             ))}
-            <li>
-              <a href={`#${SECTION_IDS.faq}`}>{t('faq.eyebrow')}</a>
-            </li>
           </ul>
         </nav>
 
@@ -59,7 +57,10 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <p className={styles.copy}>© {new Date().getFullYear()} Dani Domenech · TheDM</p>
+      <div className={styles.bottom}>
+        <p>© {new Date().getFullYear()} Dani Domenech · TheDM</p>
+        <Conditions />
+      </div>
     </footer>
   );
 }
