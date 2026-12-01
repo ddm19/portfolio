@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "TheDM | Automatizaciones con IA para pymes · Webs y apps · Alicante"
+    "title": "TheDM | Automatizaciones con IA para pymes · Webs y apps · Alicante",
+    "description": "Automatizo las tareas repetitivas de tu negocio con n8n e IA: contactos respondidos al momento, facturas pasadas a tu hoja y resúmenes diarios. Desde 190 €, precio cerrado. También webs, tiendas y apps a medida desde Alicante."
   },
   "header": {
     "navLabel": "Navegación principal",
@@ -10,24 +11,25 @@
     "cta": "Hablemos",
     "nav": {
       "demos": "Demos",
-      "plans": "Planes",
+      "plans": "Precios",
       "web": "Webs y apps",
       "projects": "Proyectos",
       "about": "Sobre mí",
       "contact": "Contacto"
-    }
+    },
+    "ctaLabel": "Hablemos por WhatsApp"
   },
   "hero": {
-    "eyebrow": "Automatizaciones con IA para pymes",
+    "eyebrow": "Automatizaciones con IA para pymes · Alicante",
     "titleStart": "Automatizo las tareas que te roban horas",
     "titleHighlight": "cada semana.",
     "subtitle": "Conecto tu web, email, hojas de cálculo y CRM con n8n e IA: los contactos se responden solos, los datos de las facturas se pasan solos y tú recibes solo lo importante.",
     "ctaPrimary": "Cuéntame qué tarea repites",
-    "ctaSecondary": "Ver demos",
+    "ctaSecondary": "Ver precios",
     "trust": {
-      "price": "Precio cerrado antes de empezar",
-      "delivery": "Entrega en días, no meses",
-      "direct": "Trato directo conmigo"
+      "price": "Desde {{price}}, con precio cerrado",
+      "call": "Primera llamada de 30 min gratis",
+      "delivery": "Entrega en días, no meses"
     },
     "flow": {
       "label": "Ejemplo: un contacto nuevo se registra y se responde solo",
@@ -63,10 +65,10 @@
   "demos": {
     "eyebrow": "Demos",
     "title": "Así funcionan, paso a paso",
-    "subtitle": "Tres casos típicos de pyme, montados de principio a fin con n8n e IA.",
+    "subtitle": "Tres casos típicos de pyme y cómo los resuelvo con n8n e IA. Si el tuyo se parece, cuéntamelo.",
     "label": "Demo {{number}}",
     "watchVideo": "Ver vídeo (2 min)",
-    "videoSoon": "Vídeo en preparación",
+    "videoSoon": "Vídeo de la demo en preparación.",
     "template": "Plantilla n8n",
     "items": {
       "leads": {
@@ -98,7 +100,9 @@
           "Email cada mañana"
         ]
       }
-    }
+    },
+    "cta": "Quiero algo así",
+    "whatsappMessage": "Hola Dani, me interesa algo como tu demo «{{demo}}». ¿Hablamos?"
   },
   "pricing": {
     "from": "desde",
@@ -343,7 +347,8 @@
     "direct": {
       "title": "¿Prefieres hablar?",
       "description": "Por WhatsApp es lo más rápido. También puedes escribirme al email.",
-      "whatsapp": "Escríbeme por WhatsApp"
+      "whatsapp": "Escríbeme por WhatsApp",
+      "email": "Escríbeme un email"
     },
     "form": {
       "name": "Nombre",
@@ -372,7 +377,8 @@
       "title": "¡Mensaje enviado!",
       "message": "Gracias. Te respondo en menos de 24 horas laborables.",
       "again": "Enviar otro mensaje"
-    }
+    },
+    "whatsappDefault": "Hola Dani, vengo de tu web. Me gustaría automatizar esta tarea: "
   },
   "footer": {
     "tagline": "Automatizaciones con IA, webs y apps para pymes · Alicante"

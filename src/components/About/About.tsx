@@ -16,7 +16,7 @@ export default function About() {
   return (
     <Section id={SECTION_IDS.about} eyebrow={t('about.eyebrow')} title={t('about.title')}>
       <div className={styles.layout}>
-        <img src="/logo_engineer.svg" alt={t('about.imageAlt')} className={styles.image} width={260} height={260} loading="lazy" />
+        <img src="/logo_engineer.webp" alt={t('about.imageAlt')} className={styles.image} width={260} height={260} loading="lazy" />
         <div className={styles.copy}>
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

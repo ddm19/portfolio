@@ -87,9 +87,7 @@
 
 .pending
 {
-    font-size: var(--font-sm);
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-xs);
     color: var(--color-text-subtle);
-    border: 1px dashed var(--color-border-strong);
-    border-radius: var(--radius-full);
-    padding: 0.5rem 1rem;
 }

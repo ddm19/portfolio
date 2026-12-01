@@ -28,6 +28,7 @@ i18n
 const syncDocument = (lng: string) => {
   document.documentElement.lang = lng.startsWith('en') ? 'en' : 'es';
   document.title = i18n.t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('meta.description'));
 };
 
 syncDocument(i18n.language);

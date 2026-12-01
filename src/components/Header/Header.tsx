@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { CONTACT } from 'config/site';
 import { NAV_ITEMS, SECTION_IDS } from 'config/sections';
+import { whatsappLink } from 'utils/whatsappLink';
 import LanguageSwitcher from './LanguageSwitcher';
 import styles from './Header.module.scss';
 
@@ -12,17 +12,26 @@ export default function Header() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <a href={`#${SECTION_IDS.home}`} className={styles.brand} onClick={() => setOpen(false)}>
-          <img src="/logo.svg" alt="" width={36} height={36} />
+          <img src="/logo-80.webp" alt="" width={40} height={36} />
           <span>
             The<span className={styles.brandAccent}>DM</span>
           </span>
         </a>
 
-        <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`} aria-label={t('header.navLabel')}>
+        <nav id="main-nav" className={`${styles.nav} ${open ? styles.navOpen : ''}`} aria-label={t('header.navLabel')}>
           <ul className={styles.navList}>
             {NAV_ITEMS.map((item) => (
               <li key={item}>
@@ -32,11 +41,17 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <LanguageSwitcher />
         </nav>
 
         <div className={styles.actions}>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={styles.cta}>
+          <LanguageSwitcher />
+          <a
+            href={whatsappLink(t('contact.whatsappDefault'))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.cta}
+            aria-label={t('header.ctaLabel')}
+          >
             <FontAwesomeIcon icon={faWhatsapp} />
             <span className={styles.ctaLabel}>{t('header.cta')}</span>
           </a>
@@ -44,6 +59,7 @@ export default function Header() {
             type="button"
             className={styles.menuButton}
             aria-expanded={open}
+            aria-controls="main-nav"
             aria-label={open ? t('header.closeMenu') : t('header.openMenu')}
             onClick={() => setOpen((value) => !value)}
           >

@@ -42,11 +42,16 @@
 {
     list-style: none;
     display: flex;
-    gap: var(--spacing-1);
+    gap: var(--spacing-xs);
     font-size: var(--font-xl);
 
     a
     {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
         color: var(--color-text-muted);
         transition: color 0.2s ease;
 

@@ -1,14 +1,17 @@
-.error-container {
-    text-align: center;
-    padding: 50px;
+body {
+    margin: 0;
+    background: #141416;
+    color: #f3eef2;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-.error-container h1 {
-    color: #333;
+.error-container {
+    text-align: center;
+    padding: 50px 16px;
 }
 
 .error-container a {
     margin: 0 10px;
-    color: var(--color-text-highlight);
+    color: #ffd414;
     text-decoration: none;
 }

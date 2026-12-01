@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "TheDM | AI automation for small businesses · Websites & apps · Spain"
+    "title": "TheDM | AI automation for small businesses · Websites & apps · Spain",
+    "description": "I automate your business's repetitive tasks with n8n and AI: leads answered instantly, invoices moved into your spreadsheet and daily summaries. From €190, fixed price. Also custom websites, online shops and apps, from Alicante, Spain."
   },
   "header": {
     "navLabel": "Main navigation",
@@ -10,24 +11,25 @@
     "cta": "Let's talk",
     "nav": {
       "demos": "Demos",
-      "plans": "Plans",
+      "plans": "Pricing",
       "web": "Websites & apps",
       "projects": "Projects",
       "about": "About",
       "contact": "Contact"
-    }
+    },
+    "ctaLabel": "Let's talk on WhatsApp"
   },
   "hero": {
-    "eyebrow": "AI automation for small businesses",
+    "eyebrow": "AI automation for small businesses · Alicante, Spain",
     "titleStart": "I automate the tasks that eat your hours",
     "titleHighlight": "every week.",
     "subtitle": "I connect your website, email, spreadsheets and CRM with n8n and AI: leads get answered on their own, invoice data moves on its own, and you only hear about what matters.",
     "ctaPrimary": "Tell me what you keep repeating",
-    "ctaSecondary": "See the demos",
+    "ctaSecondary": "See pricing",
     "trust": {
-      "price": "Fixed price before we start",
-      "delivery": "Delivered in days, not months",
-      "direct": "You work with me directly"
+      "price": "From {{price}}, fixed price",
+      "call": "Free 30-minute first call",
+      "delivery": "Delivered in days, not months"
     },
     "flow": {
       "label": "Example: a new lead is logged and answered automatically",
@@ -63,10 +65,10 @@
   "demos": {
     "eyebrow": "Demos",
     "title": "How they work, step by step",
-    "subtitle": "Three typical small-business cases, built end to end with n8n and AI.",
+    "subtitle": "Three typical small-business cases and how I solve them with n8n and AI. If yours looks similar, tell me about it.",
     "label": "Demo {{number}}",
     "watchVideo": "Watch video (2 min)",
-    "videoSoon": "Video coming soon",
+    "videoSoon": "Demo video coming soon.",
     "template": "n8n template",
     "items": {
       "leads": {
@@ -98,7 +100,9 @@
           "Email every morning"
         ]
       }
-    }
+    },
+    "cta": "I want something like this",
+    "whatsappMessage": "Hi Dani, I'm interested in something like your demo “{{demo}}”. Can we talk?"
   },
   "pricing": {
     "from": "from",
@@ -173,7 +177,7 @@
         "description": "You tell me which task keeps repeating and how you do it today. Free, no strings attached."
       },
       "proposal": {
-        "title": "Fixed proposal",
+        "title": "Fixed-price proposal",
         "description": "What the automation will do, price and deadline, in writing before we start."
       },
       "build": {
@@ -343,7 +347,8 @@
     "direct": {
       "title": "Prefer to talk?",
       "description": "WhatsApp is the fastest way. You can also email me.",
-      "whatsapp": "Message me on WhatsApp"
+      "whatsapp": "Message me on WhatsApp",
+      "email": "Send me an email"
     },
     "form": {
       "name": "Name",
@@ -372,7 +377,8 @@
       "title": "Message sent!",
       "message": "Thanks. I'll reply within one business day.",
       "again": "Send another message"
-    }
+    },
+    "whatsappDefault": "Hi Dani, I found you through your website. I'd like to automate this task: "
   },
   "footer": {
     "tagline": "AI automation, websites and apps for small businesses · Alicante, Spain"
